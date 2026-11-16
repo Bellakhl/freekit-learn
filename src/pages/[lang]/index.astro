@@ -1,0 +1,358 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TutorialCard from '../../components/TutorialCard.astro';
+import TemplateCard from '../../components/TemplateCard.astro';
+import { categories } from '../../data/categories';
+import { templates } from '../../data/templates';
+import { featuredTutorials, tutorials, tutorialsByDate } from '../../data/tutorials';
+import { useTranslations, path, toLang, languages, type Lang } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang: Lang = toLang(Astro.params.lang);
+const tr = useTranslations(lang);
+
+const featured = featuredTutorials.slice(0, 3);
+const latest = tutorialsByDate.filter((t) => !t.featured).slice(0, 6);
+const templatePreview = templates.slice(0, 3);
+
+const stats = [
+  { value: String(tutorials.length), label: tr('hero.stat1') },
+  { value: String(templates.length), label: tr('hero.stat2') },
+  { value: '2', label: tr('hero.stat3') },
+  { value: '0', label: tr('hero.stat4') },
+];
+
+const values = [
+  { title: tr('values.free.title'), body: tr('values.free.body'), icon: 'free' },
+  { title: tr('values.nosignup.title'), body: tr('values.nosignup.body'), icon: 'user' },
+  { title: tr('values.offline.title'), body: tr('values.offline.body'), icon: 'download' },
+  { title: tr('values.bilingual.title'), body: tr('values.bilingual.body'), icon: 'globe' },
+];
+
+const steps = [
+  { title: tr('home.how.step1.title'), body: tr('home.how.step1.body') },
+  { title: tr('home.how.step2.title'), body: tr('home.how.step2.body') },
+  { title: tr('home.how.step3.title'), body: tr('home.how.step3.body') },
+];
+
+const faqs = [
+  { q: tr('home.faq.q1'), a: tr('home.faq.a1') },
+  { q: tr('home.faq.q2'), a: tr('home.faq.a2') },
+  { q: tr('home.faq.q3'), a: tr('home.faq.a3') },
+  { q: tr('home.faq.q4'), a: tr('home.faq.a4') },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={tr('site.tagline')}
+  description={tr('site.description')}
+  pathname={`/${lang}/`}
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70">
+    <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div
+      class="absolute -top-40 -end-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-brand-300/30 blur-3xl dark:bg-brand-600/20"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="absolute -bottom-48 -start-24 -z-10 h-[24rem] w-[24rem] rounded-full bg-fuchsia-300/25 blur-3xl dark:bg-fuchsia-700/15"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="wrap py-16 sm:py-20 lg:py-24">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 px-3 py-1 text-xs font-semibold text-brand-700 shadow-sm backdrop-blur dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300"
+      >
+        <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+        </span>
+        {tr('hero.badge')}
+      </p>
+
+      <h1 class="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+        {tr('hero.title1')}
+        <br class="hidden sm:block" />
+        <span class="gradient-text">{tr('hero.title2')}</span>
+      </h1>
+
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
+        {tr('hero.lead')}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={path(lang, '/tutorials')}
+          class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-brand-600/25 transition hover:bg-brand-700 focus-visible:outline-brand-600"
+        >
+          {tr('hero.cta1')}
+          <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 rtl:-scale-x-100" aria-hidden="true">
+            <path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a
+          href={path(lang, '/templates')}
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-brand-500/60 dark:hover:text-brand-300"
+        >
+          <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true">
+            <path d="M4 7.5h16M4 12h16M4 16.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          {tr('hero.cta2')}
+        </a>
+      </div>
+
+      <dl
+        class="mt-12 grid max-w-2xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-4 dark:border-slate-800 dark:bg-slate-800"
+      >
+        {
+          stats.map((stat) => (
+            <div class="bg-white px-4 py-4 dark:bg-slate-950">
+              <dt class="order-2 text-xs font-medium text-slate-500 dark:text-slate-500">{stat.label}</dt>
+              <dd class="text-2xl font-bold text-slate-900 dark:text-white">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Value props -->
+  <section class="wrap py-14 sm:py-16" aria-labelledby="values-title">
+    <h2 id="values-title" class="sr-only">{tr('values.free.title')}</h2>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        values.map((value) => (
+          <li class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/50">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
+              <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true">
+                {value.icon === 'free' && (
+                  <path
+                    d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z M4 8.5 12 13l8-4.5M12 13v7"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                )}
+                {value.icon === 'user' && (
+                  <path
+                    d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                )}
+                {value.icon === 'download' && (
+                  <path
+                    d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                )}
+                {value.icon === 'globe' && (
+                  <path
+                    d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.5-2.6 2.5-15.4 0-18M3 12h18"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                )}
+              </svg>
+            </span>
+            <h3 class="mt-3 text-sm font-semibold text-slate-900 dark:text-white">{value.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{value.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Categories -->
+  <section class="wrap pb-14 sm:pb-16" aria-labelledby="categories-title">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="categories-title" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          {tr('home.categories.title')}
+        </h2>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{tr('home.categories.lead')}</p>
+      </div>
+      <a
+        href={path(lang, '/tutorials')}
+        class="text-sm font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200"
+      >
+        {tr('nav.tutorials')} →
+      </a>
+    </div>
+
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        categories.map((cat) => (
+          <li>
+            <a
+              href={`${path(lang, '/tutorials')}?cat=${cat.key}`}
+              class="group flex h-full items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-brand-500/50"
+            >
+              <span
+                class:list={[
+                  'grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br text-lg text-white shadow-sm',
+                  cat.tint,
+                ]}
+                aria-hidden="true"
+              >
+                {cat.emoji}
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold text-slate-900 dark:text-white">{cat.label[lang]}</span>
+                <span class="mt-1 block text-sm leading-relaxed text-slate-600 dark:text-slate-400">{cat.blurb[lang]}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Featured -->
+  <section
+    class="border-y border-slate-200/70 bg-slate-50/70 py-14 sm:py-16 dark:border-slate-800/70 dark:bg-slate-900/30"
+    aria-labelledby="featured-title"
+  >
+    <div class="wrap">
+      <h2 id="featured-title" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        {tr('home.featured.title')}
+      </h2>
+      <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{tr('home.featured.lead')}</p>
+      <div class="mt-7 grid gap-5 md:grid-cols-3">
+        {featured.map((tutorial) => <TutorialCard tutorial={tutorial} lang={lang} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest -->
+  <section class="wrap py-14 sm:py-16" aria-labelledby="latest-title">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="latest-title" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          {tr('home.latest.title')}
+        </h2>
+        <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{tr('home.latest.lead')}</p>
+      </div>
+      <a
+        href={path(lang, '/tutorials')}
+        class="text-sm font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200"
+      >
+        {tr('nav.tutorials')} →
+      </a>
+    </div>
+    <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {latest.map((tutorial) => <TutorialCard tutorial={tutorial} lang={lang} />)}
+    </div>
+  </section>
+
+  <!-- Templates -->
+  <section
+    class="border-y border-slate-200/70 bg-slate-50/70 py-14 sm:py-16 dark:border-slate-800/70 dark:bg-slate-900/30"
+    aria-labelledby="templates-title"
+  >
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="templates-title" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            {tr('home.templates.title')}
+          </h2>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{tr('home.templates.lead')}</p>
+        </div>
+        <a
+          href={path(lang, '/templates')}
+          class="text-sm font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200"
+        >
+          {tr('nav.templates')} →
+        </a>
+      </div>
+      <div class="mt-7 grid gap-5 md:grid-cols-3">
+        {templatePreview.map((template) => <TemplateCard template={template} lang={lang} />)}
+      </div>
+      <p class="mt-6 text-xs text-slate-500 dark:text-slate-500">{tr('templates.licenseNote')}</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="wrap py-14 sm:py-16" aria-labelledby="how-title">
+    <h2 id="how-title" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+      {tr('home.how.title')}
+    </h2>
+    <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{tr('home.how.lead')}</p>
+    <ol class="mt-7 grid gap-6 sm:grid-cols-3">
+      {
+        steps.map((step, index) => (
+          <li class="relative rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/50">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">
+              {index + 1}
+            </span>
+            <h3 class="mt-3 text-sm font-semibold text-slate-900 dark:text-white">{step.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap pb-14 sm:pb-16" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+      {tr('home.faq.title')}
+    </h2>
+    <div class="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/50">
+      {
+        faqs.map((faq) => (
+          <details class="group px-5 py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-slate-900 dark:text-white">
+              {faq.q}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                class="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="wrap pb-4">
+    <div
+      class="relative overflow-hidden rounded-3xl bg-slate-900 px-6 py-12 text-center sm:px-12 dark:bg-slate-900 dark:ring-1 dark:ring-slate-800"
+    >
+      <div class="absolute -top-24 start-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-brand-500/40 blur-3xl" aria-hidden="true"></div>
+      <h2 class="relative text-2xl font-bold tracking-tight text-white sm:text-3xl">{tr('home.templates.title')}</h2>
+      <p class="relative mx-auto mt-2 max-w-xl text-sm text-slate-300">{tr('site.tagline')}</p>
+      <div class="relative mt-6 flex flex-wrap justify-center gap-3">
+        <a
+          href={path(lang, '/templates')}
+          class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-brand-100"
+        >
+          {tr('hero.cta2')}
+        </a>
+        <a
+          href={path(lang, '/about')}
+          class="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/40"
+        >
+          {tr('nav.about')}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

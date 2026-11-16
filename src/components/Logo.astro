@@ -1,0 +1,39 @@
+---
+interface Props {
+  lang: 'en' | 'ar';
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { lang, size = 'md', class: className = '' } = Astro.props;
+const box = size === 'sm' ? 'h-8 w-8' : 'h-9 w-9';
+---
+
+<a
+  href={`/${lang}`}
+  class:list={[
+    'group inline-flex items-center gap-2.5 rounded-lg font-semibold tracking-tight text-slate-900 dark:text-white',
+    className,
+  ]}
+  aria-label="FreeKit"
+>
+  <span
+    class:list={[
+      'grid place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white shadow-sm shadow-brand-500/30 transition group-hover:scale-105',
+      box,
+    ]}
+  >
+    <svg viewBox="0 0 24 24" fill="none" class="h-[55%] w-[55%]" aria-hidden="true">
+      <path
+        d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linejoin="round"></path>
+      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19" stroke="currentColor" stroke-width="1.7"></path>
+      <path d="M8.5 7.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+    </svg>
+  </span>
+  <span class="text-[1.05rem] leading-none">
+    {lang === 'ar' ? 'فري كِت' : 'FreeKit'}
+  </span>
+</a>

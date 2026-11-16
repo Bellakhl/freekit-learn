@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { dirOf, htmlLang, otherLang, switchLangPath, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Current pathname, used for canonical + hreflang links. */
+  pathname?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, pathname = Astro.url.pathname, noindex = false } = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL('https://freekit.example.com');
+
+// Astro emits directory-style URLs, so keep canonical + hreflang consistent.
+const withSlash = (p: string) => (p === '/404' ? p : p.endsWith('/') ? p : `${p}/`);
+const cleanPath = withSlash(pathname);
+const canonical = new URL(cleanPath, siteOrigin).href;
+const altLang = otherLang(lang);
+const altHref = new URL(withSlash(switchLangPath(cleanPath, altLang)), siteOrigin).href;
+const xDefault = new URL(
+  withSlash(`/en${cleanPath.replace(/^\/(en|ar)/, '') || '/'}`),
+  siteOrigin,
+).href;
+const pageTitle = `${title} · ${site.name[lang]}`;
+const ogLocale = lang === 'ar' ? 'ar_AR' : 'en_GB';
+---
+
+<!doctype html>
+<html lang={htmlLang(lang)} dir={dirOf(lang)} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={altLang} href={altHref} />
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name[lang]} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_GB' : 'ar_AR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body id="top" class="min-h-dvh bg-white text-slate-700 antialiased dark:bg-slate-950 dark:text-slate-300">
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

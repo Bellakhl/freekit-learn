@@ -1,0 +1,24 @@
+{
+  "name": "freekit-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FreeKit — free tutorials and free templates in Arabic and English. Static site built with Astro.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

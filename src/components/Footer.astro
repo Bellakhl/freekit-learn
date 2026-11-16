@@ -1,0 +1,147 @@
+---
+import { useTranslations, path, type Lang } from '../i18n/utils';
+import { categories } from '../data/categories';
+import { site } from '../data/site';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
+  <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <Logo lang={lang} />
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        {tr('site.tagline')}
+      </p>
+      <a
+        href={`mailto:${site.email}`}
+        class="mt-4 inline-block text-sm font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600 dark:text-brand-300"
+      >
+        {site.email}
+      </a>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-500">
+        {tr('footer.colLearn')}
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {
+          categories.slice(0, 4).map((cat) => (
+            <li>
+              <a
+                href={`${path(lang, '/tutorials')}?cat=${cat.key}`}
+                class="text-slate-600 transition hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+              >
+                {cat.label[lang]}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={path(lang, '/tutorials')}
+            class="font-medium text-slate-800 transition hover:text-brand-700 dark:text-slate-200 dark:hover:text-brand-300"
+          >
+            {tr('nav.tutorials')} →
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-500">
+        {tr('footer.colTemplates')}
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {
+          categories.slice(2, 6).map((cat) => (
+            <li>
+              <a
+                href={`${path(lang, '/templates')}?cat=${cat.key}`}
+                class="text-slate-600 transition hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+              >
+                {cat.label[lang]}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={path(lang, '/templates')}
+            class="font-medium text-slate-800 transition hover:text-brand-700 dark:text-slate-200 dark:hover:text-brand-300"
+          >
+            {tr('nav.templates')} →
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-500">
+        {tr('footer.colSite')}
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li>
+          <a
+            href={path(lang, '/about')}
+            class="text-slate-600 transition hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+          >
+            {tr('nav.about')}
+          </a>
+        </li>
+        <li>
+          <a
+            href={site.license.url}
+            rel="noopener noreferrer license"
+            target="_blank"
+            class="text-slate-600 transition hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+          >
+            {site.license.name} {tr('a11y.newTab')}
+          </a>
+        </li>
+        {
+          site.repo && (
+            <li>
+              <a
+                href={site.repo}
+                rel="noopener noreferrer"
+                target="_blank"
+                class="text-slate-600 transition hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+              >
+                GitHub {tr('a11y.newTab')}
+              </a>
+            </li>
+          )
+        }
+        <li>
+          <a
+            href="#top"
+            class="text-slate-600 transition hover:text-brand-700 dark:text-slate-400 dark:hover:text-brand-300"
+          >
+            {tr('footer.top')} ↑
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-slate-200 dark:border-slate-800">
+    <div
+      class="wrap flex flex-col gap-2 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:text-slate-500"
+    >
+      <p>
+        © {year > site.since ? `${site.since}–${year}` : year}
+        {site.name[lang]} · {tr('footer.rights')}
+      </p>
+      <p>{tr('footer.built')}</p>
+    </div>
+  </div>
+</footer>

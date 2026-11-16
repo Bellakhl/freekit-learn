@@ -1,0 +1,127 @@
+---
+import { useTranslations, path, otherLang, switchLangPath, type Lang } from '../i18n/utils';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+const other = otherLang(lang);
+const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const links = [
+  { href: path(lang), label: tr('nav.home'), match: path(lang) },
+  { href: path(lang, '/tutorials'), label: tr('nav.tutorials'), match: path(lang, '/tutorials') },
+  { href: path(lang, '/templates'), label: tr('nav.templates'), match: path(lang, '/templates') },
+  { href: path(lang, '/about'), label: tr('nav.about'), match: path(lang, '/about') },
+];
+
+const isActive = (match: string) =>
+  match === path(lang) ? current === match : current.startsWith(match);
+
+const switchHref = switchLangPath(Astro.url.pathname, other);
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/85"
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+  >
+    {tr('nav.skip')}
+  </a>
+
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <Logo lang={lang} />
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.match) ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2 text-sm font-medium transition',
+              isActive(link.match)
+                ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <a
+        href={switchHref}
+        hreflang={other}
+        lang={other}
+        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-brand-500/60 dark:hover:text-brand-300"
+        aria-label={tr('lang.switchLabel')}
+      >
+        <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle>
+          <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke="currentColor" stroke-width="1.6"></path>
+        </svg>
+        <span>{tr('lang.switch')}</span>
+      </a>
+
+      <button
+        id="menu-btn"
+        type="button"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden dark:border-slate-700 dark:text-slate-300"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={tr('nav.menu')}
+      >
+        <svg data-menu-open viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <svg data-menu-close viewBox="0 0 24 24" fill="none" class="hidden h-5 w-5" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden border-t border-slate-200/70 md:hidden dark:border-slate-800/70">
+    <nav class="wrap flex flex-col gap-1 py-3" aria-label="Mobile">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.match) ? 'page' : undefined}
+            class:list={[
+              'rounded-lg px-3 py-2.5 text-sm font-medium',
+              isActive(link.match)
+                ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById('menu-btn');
+  const panel = document.getElementById('mobile-nav');
+  const iconOpen = button?.querySelector('[data-menu-open]');
+  const iconClose = button?.querySelector('[data-menu-close]');
+
+  button?.addEventListener('click', () => {
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!isOpen));
+    panel?.classList.toggle('hidden', isOpen);
+    iconOpen?.classList.toggle('hidden', !isOpen);
+    iconClose?.classList.toggle('hidden', isOpen);
+  });
+</script>

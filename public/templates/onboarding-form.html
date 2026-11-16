@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Client onboarding form</title>
+    <meta name="description" content="Everything needed before a project starts." />
+
+    <!--
+      CLIENT ONBOARDING FORM — FreeKit (CC BY 4.0)
+      ------------------------------------------------------------
+      This form uses native HTML validation and no JavaScript.
+      To collect answers, pick ONE:
+
+      A) Static host / no backend — leave the form as is. It opens the
+         visitor's mail client with the answers pre-filled (see `action`).
+      B) A form service (Formspree, Basin, Netlify Forms, Google Forms) —
+         replace `action` with the endpoint they give you and delete
+         `enctype` + the mailto-specific note.
+      C) Printable — print to PDF and fill it in by hand on a call.
+
+      Replace TODO: values before sending to a client.
+    -->
+
+    <style>
+      :root {
+        --ink: #131a2a;
+        --muted: #5d6579;
+        --line: #dfe3ea;
+        --bg: #f7f8fa;
+        --brand: #3730a3;
+        --radius: 10px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Inter,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .sheet {
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 36px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.6rem;
+        letter-spacing: -0.02em;
+      }
+
+      .intro {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .meta {
+        margin: 22px 0 30px;
+        padding: 14px 16px;
+        border-radius: var(--radius);
+        background: #f2f4f8;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0 0 26px;
+      }
+
+      legend {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 0;
+        margin-bottom: 14px;
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+
+      .row {
+        display: grid;
+        gap: 16px;
+      }
+
+      @media (min-width: 620px) {
+        .row-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .hint {
+        display: block;
+        font-weight: 400;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 15px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 3px rgb(55 48 163 / 0.12);
+      }
+
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      ::placeholder {
+        color: #98a0b3;
+      }
+
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+        font-weight: 400;
+        margin: 0 0 10px;
+      }
+
+      .check input {
+        width: 17px;
+        height: 17px;
+        margin-top: 3px;
+        flex: 0 0 auto;
+        accent-color: var(--brand);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+      }
+
+      button {
+        font: inherit;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 11px 20px;
+        border-radius: 9px;
+        border: 1px solid transparent;
+        background: var(--brand);
+        color: #fff;
+        cursor: pointer;
+      }
+
+      button:hover {
+        filter: brightness(1.08);
+      }
+
+      .actions p {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .sheet {
+          margin: 0;
+          border: 0;
+          padding: 0;
+          max-width: none;
+        }
+
+        .actions {
+          display: none;
+        }
+
+        input,
+        textarea,
+        select {
+          border: 0;
+          border-bottom: 1px solid #999;
+          border-radius: 0;
+          padding-inline: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="sheet">
+      <h1>TODO: Project intake</h1>
+      <p class="intro">
+        Twelve questions so the first week is not spent guessing. Answers are not shared with anyone else.
+      </p>
+
+      <div class="meta">
+        <strong>TODO: Your name / studio</strong> · todo@example.com · Reply within two working days.
+      </div>
+
+      <!-- Change action= to your form endpoint, or leave the mailto for a static site. -->
+      <form action="mailto:todo@example.com" method="post" enctype="text/plain">
+        <fieldset>
+          <legend>1. About you</legend>
+          <div class="row row-2">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" required autocomplete="name" placeholder="Full name" />
+            </div>
+            <div class="field">
+              <label for="company">Company / brand</label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Optional" />
+            </div>
+          </div>
+          <div class="row row-2">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+            </div>
+            <div class="field">
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. The project</legend>
+          <div class="field">
+            <label for="goal">
+              What does success look like in one year?
+              <span class="hint">One or two sentences. "More traffic" is not a goal; "200 signups a month" is.</span>
+            </label>
+            <textarea id="goal" name="goal" required placeholder="After this project, we will be able to…"></textarea>
+          </div>
+
+          <div class="row row-2">
+            <div class="field">
+              <label for="type">What do you need?</label>
+              <select id="type" name="type" required>
+                <option value="">Choose one</option>
+                <option>New website</option>
+                <option>Redesign</option>
+                <option>Landing page</option>
+                <option>Brand identity</option>
+                <option>Content / copywriting</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="audience">Who is it for?</label>
+              <input id="audience" name="audience" type="text" required placeholder="Be specific: role, age, context" />
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Constraints</legend>
+          <div class="row row-2">
+            <div class="field">
+              <label for="deadline">Ideal launch date</label>
+              <input id="deadline" name="deadline" type="date" required />
+            </div>
+            <div class="field">
+              <label for="budget">Budget range</label>
+              <select id="budget" name="budget" required>
+                <option value="">Choose one</option>
+                <option>Under 500</option>
+                <option>500 – 1,500</option>
+                <option>1,500 – 3,000</option>
+                <option>3,000 – 7,000</option>
+                <option>7,000+</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="assets">
+              What already exists?
+              <span class="hint">Links are better than descriptions: current site, brand files, content doc.</span>
+            </label>
+            <textarea id="assets" name="assets" placeholder="https://…"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="deciders">
+              Who makes the final decision?
+              <span class="hint">Projects stall when this is unclear. Name the person, not the department.</span>
+            </label>
+            <input id="deciders" name="deciders" type="text" required placeholder="Name and role" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Practicalities</legend>
+          <div class="field">
+            <label for="access">Access we will need</label>
+            <div class="check"><input id="access-domain" name="access" type="checkbox" value="domain" /><label for="access-domain">Domain / DNS</label></div>
+            <div class="check"><input id="access-hosting" name="access" type="checkbox" value="hosting" /><label for="access-hosting">Hosting</label></div>
+            <div class="check"><input id="access-cms" name="access" type="checkbox" value="cms" /><label for="access-cms">CMS / admin panel</label></div>
+            <div class="check"><input id="access-analytics" name="access" type="checkbox" value="analytics" /><label for="access-analytics">Analytics</label></div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anything else we should know?</label>
+            <textarea id="notes" name="notes" placeholder="Previous attempts, internal politics, hard deadlines, accessibility needs…"></textarea>
+          </div>
+
+          <div class="check">
+            <input id="consent" name="consent" type="checkbox" value="yes" required />
+            <label for="consent">I understand this is an intake form, not a signed contract.</label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Send answers</button>
+          <p>Or print this page and we will fill it in on a call.</p>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

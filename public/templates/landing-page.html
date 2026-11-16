@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your product — one clear promise</title>
+    <meta name="description" content="Replace this sentence with the outcome your customer gets, in their words." />
+
+    <!--
+      LANDING PAGE STARTER — FreeKit (CC BY 4.0)
+      ------------------------------------------------------------
+      1. Search for  TODO:  and replace every line.
+      2. Change the four brand colours in :root below.
+      3. Delete the sections you do not need. Delete them, do not hide them.
+      4. No build step, no dependencies, no tracking. Open in a browser.
+    -->
+
+    <style>
+      :root {
+        --brand: #4f46e5;
+        --brand-dark: #3730a3;
+        --ink: #0f172a;
+        --muted: #56607a;
+        --line: #e2e8f0;
+        --bg: #ffffff;
+        --soft: #f8fafc;
+        --radius: 14px;
+        --max: 1080px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        text-wrap: pretty;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+        text-wrap: balance;
+        margin: 0;
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--max);
+        margin-inline: auto;
+        padding-inline: 20px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        transition:
+          background-color 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--brand-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--brand);
+      }
+
+      /* ---------- header ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgb(255 255 255 / 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        height: 64px;
+      }
+
+      .logo {
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+        font-size: 18px;
+      }
+
+      .nav-links {
+        display: none;
+        gap: 22px;
+        font-size: 15px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      @media (min-width: 760px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        padding: 72px 0 64px;
+        border-bottom: 1px solid var(--line);
+        background:
+          radial-gradient(60% 50% at 50% 0%, rgb(79 70 229 / 0.1), transparent 70%), var(--soft);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brand-dark);
+        margin-bottom: 16px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        font-weight: 800;
+        max-width: 18ch;
+      }
+
+      .hero .lead {
+        margin-top: 20px;
+        max-width: 56ch;
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .hero-note {
+        margin-top: 18px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ---------- generic section ---------- */
+      section.block {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .section-head {
+        max-width: 60ch;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-weight: 700;
+      }
+
+      .section-head p {
+        margin-top: 12px;
+        color: var(--muted);
+      }
+
+      .grid-3 {
+        display: grid;
+        gap: 18px;
+        margin-top: 34px;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 760px) {
+        .grid-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+        background: #fff;
+      }
+
+      .card h3 {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .card p {
+        margin-top: 8px;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .card-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: grid;
+        place-items: center;
+        background: rgb(79 70 229 / 0.1);
+        color: var(--brand-dark);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      /* ---------- proof ---------- */
+      .proof {
+        display: grid;
+        gap: 18px;
+        margin-top: 30px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (min-width: 760px) {
+        .proof {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .proof div {
+        border-left: 3px solid var(--brand);
+        padding-left: 14px;
+      }
+
+      .proof strong {
+        display: block;
+        font-size: 1.6rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .proof span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      blockquote {
+        margin: 34px 0 0;
+        padding: 24px;
+        border-radius: var(--radius);
+        background: var(--soft);
+        border: 1px solid var(--line);
+        font-size: 1.05rem;
+      }
+
+      blockquote footer {
+        margin-top: 12px;
+        font-size: 13px;
+        color: var(--muted);
+        font-style: normal;
+      }
+
+      /* ---------- pricing ---------- */
+      .price-card {
+        margin-top: 32px;
+        max-width: 420px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+
+      .price {
+        font-size: 2.4rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .price small {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .price-card ul {
+        margin: 20px 0 24px;
+        padding: 0;
+        list-style: none;
+        font-size: 15px;
+      }
+
+      .price-card li {
+        padding: 7px 0 7px 26px;
+        position: relative;
+        color: var(--muted);
+      }
+
+      .price-card li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #059669;
+        font-weight: 700;
+      }
+
+      /* ---------- faq ---------- */
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        list-style: none;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        content: "+";
+        float: right;
+        color: var(--muted);
+        font-weight: 400;
+      }
+
+      details[open] summary::after {
+        content: "–";
+      }
+
+      details p {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 70ch;
+      }
+
+      /* ---------- closing ---------- */
+      .closing {
+        padding: 72px 0;
+        text-align: center;
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .closing h2 {
+        font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+        font-weight: 800;
+      }
+
+      .closing p {
+        margin: 14px auto 0;
+        max-width: 46ch;
+        color: rgb(255 255 255 / 0.72);
+        font-size: 16px;
+      }
+
+      .closing .btn-primary {
+        background: #fff;
+        color: var(--ink);
+        margin-top: 28px;
+      }
+
+      .closing .btn-primary:hover {
+        background: #e8eaff;
+      }
+
+      footer.site {
+        padding: 34px 0;
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+      }
+
+      footer.site nav {
+        display: flex;
+        gap: 18px;
+      }
+
+      footer.site a {
+        text-decoration: none;
+      }
+
+      footer.site a:hover {
+        color: var(--ink);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="logo" href="#">TODO: Brand</a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="#benefits">Benefits</a>
+          <a href="#proof">Results</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn-primary" href="#pricing">TODO: Get started</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO: promise + proof + action -->
+      <section class="hero">
+        <div class="wrap">
+          <span class="eyebrow">TODO: one-line category</span>
+          <h1>TODO: the outcome your customer wants, in their words</h1>
+          <p class="lead">
+            TODO: one sentence on how it works, then one sentence of proof — a number, a time saved, or a
+            named customer. No adjectives you cannot defend.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">TODO: Primary action</a>
+            <a class="btn btn-ghost" href="#benefits">See how it works</a>
+          </div>
+          <p class="hero-note">TODO: risk reversal — free, no card, cancel in one click.</p>
+        </div>
+      </section>
+
+      <!-- BENEFITS: three, not nine -->
+      <section class="block" id="benefits">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>What you get</h2>
+            <p>TODO: replace with the three things that matter most. If you have more than three, you have a list, not a pitch.</p>
+          </div>
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-icon">1</div>
+              <h3>TODO: Benefit one</h3>
+              <p>TODO: what changes for the customer, in one sentence a beginner understands.</p>
+            </article>
+            <article class="card">
+              <div class="card-icon">2</div>
+              <h3>TODO: Benefit two</h3>
+              <p>TODO: lead with the result, then the mechanism. Not the other way round.</p>
+            </article>
+            <article class="card">
+              <div class="card-icon">3</div>
+              <h3>TODO: Benefit three</h3>
+              <p>TODO: if you cannot name a number or a concrete outcome, cut this card.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROOF: numbers and one quote -->
+      <section class="block" id="proof">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Results</h2>
+            <p>TODO: use real numbers. Placeholder numbers are worse than none.</p>
+          </div>
+          <div class="proof">
+            <div><strong>00</strong><span>TODO: metric</span></div>
+            <div><strong>00%</strong><span>TODO: metric</span></div>
+            <div><strong>00</strong><span>TODO: metric</span></div>
+            <div><strong>0.0</strong><span>TODO: rating</span></div>
+          </div>
+          <blockquote>
+            “TODO: a quote that names a specific result, not a compliment about how nice you are.”
+            <footer>TODO: Name, role, company</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- PRICING: one option first -->
+      <section class="block" id="pricing">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Pricing</h2>
+            <p>TODO: state the price plainly. Hiding it costs more trust than the price costs money.</p>
+          </div>
+          <div class="price-card">
+            <p class="price">TODO: 0 <small>/ one-time</small></p>
+            <ul>
+              <li>TODO: what is included</li>
+              <li>TODO: what is included</li>
+              <li>TODO: what is included</li>
+            </ul>
+            <a class="btn btn-primary" href="#faq">TODO: Start now</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ: answer the objections, not the easy questions -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Questions people actually ask</h2>
+          </div>
+          <div style="margin-top: 22px">
+            <details open>
+              <summary>Does it work if I am a complete beginner?</summary>
+              <p>TODO: honest answer. If it does not, say who it is for instead.</p>
+            </details>
+            <details>
+              <summary>What do I need before starting?</summary>
+              <p>TODO: list real prerequisites: time, tools, prior knowledge.</p>
+            </details>
+            <details>
+              <summary>Can I cancel or get a refund?</summary>
+              <p>TODO: state the policy in one sentence. No “contact us for details”.</p>
+            </details>
+            <details>
+              <summary>How long until I see a result?</summary>
+              <p>TODO: a realistic range with a reason.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="wrap">
+          <h2>TODO: repeat the promise</h2>
+          <p>TODO: one sentence. This is the last thing they read before deciding.</p>
+          <a class="btn btn-primary" href="#pricing">TODO: Primary action</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap site">
+      <p>© <span id="year">2026</span> TODO: Brand</p>
+      <nav aria-label="Footer">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="mailto:hello@example.com">Contact</a>
+      </nav>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
