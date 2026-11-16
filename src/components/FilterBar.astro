@@ -38,7 +38,7 @@ const levels = [
         data-filter-search
         autocomplete="off"
         placeholder={tr('tutorials.searchPlaceholder')}
-        class="w-full rounded-xl border border-slate-300 bg-white py-2.5 pe-3 ps-10 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
+        class="w-full rounded-xl border border-slate-300 bg-white py-2.5 pe-3 ps-10 text-base text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500"
       />
     </div>
 
@@ -51,7 +51,7 @@ const levels = [
           <select
             id="filter-level"
             data-filter-level
-            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 sm:w-auto dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-sm outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 sm:w-auto sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           >
             <option value="all">{tr('tutorials.allLevels')}</option>
             {levels.map((level) => <option value={level.value}>{level.label}</option>)}
@@ -97,11 +97,12 @@ const levels = [
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
+    min-height: 2.625rem;
     border-radius: 9999px;
     border: 1px solid var(--color-slate-300);
     background-color: #fff;
-    padding: 0.4rem 0.8rem;
-    font-size: 0.8125rem;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-slate-700);
     transition:

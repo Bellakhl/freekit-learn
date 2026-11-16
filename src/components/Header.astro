@@ -61,10 +61,10 @@ const switchHref = switchLangPath(Astro.url.pathname, other);
         href={switchHref}
         hreflang={other}
         lang={other}
-        class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-brand-500/60 dark:hover:text-brand-300"
+        class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-300 hover:text-brand-700 dark:border-slate-700 dark:text-slate-300 dark:hover:border-brand-500/60 dark:hover:text-brand-300"
         aria-label={tr('lang.switchLabel')}
       >
-        <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" class="hidden h-4 w-4 sm:block" aria-hidden="true">
           <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"></circle>
           <path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18" stroke="currentColor" stroke-width="1.6"></path>
         </svg>
@@ -74,7 +74,7 @@ const switchHref = switchLangPath(Astro.url.pathname, other);
       <button
         id="menu-btn"
         type="button"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden dark:border-slate-700 dark:text-slate-300"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden dark:border-slate-700 dark:text-slate-300"
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label={tr('nav.menu')}
@@ -97,7 +97,7 @@ const switchHref = switchLangPath(Astro.url.pathname, other);
             href={link.href}
             aria-current={isActive(link.match) ? 'page' : undefined}
             class:list={[
-              'rounded-lg px-3 py-2.5 text-sm font-medium',
+              'rounded-lg px-3 py-3 text-sm font-medium',
               isActive(link.match)
                 ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300'
                 : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70',

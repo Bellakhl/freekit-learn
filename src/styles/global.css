@@ -28,6 +28,10 @@
     font-family: var(--font-sans);
     text-wrap: pretty;
     font-synthesis-weight: none;
+    /* Keep the notch/home-indicator area free on phones,
+       and stop stray oversized decorations from scrolling sideways. */
+    overflow-x: clip;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   /* Arabic pages get a proper Arabic face and slightly looser leading. */
