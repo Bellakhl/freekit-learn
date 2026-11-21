@@ -119,6 +119,8 @@ const en = {
     'Found a mistake? Have a lesson worth recording? Content lives in plain TypeScript data files, so a correction is a small pull request — no CMS to learn.',
   'about.contactTitle': 'Contact',
   'about.contactBody': 'For corrections, licensing questions or a link to your translation:',
+  'contact.emailLink': 'Send an email',
+  'contact.note': 'The address stays hidden from spam bots — clicking opens your email app.',
 
   'footer.built': 'Built as a static site with Astro. Hosted for free.',
   'footer.license': 'Content licensed under CC BY 4.0',
@@ -264,6 +266,8 @@ const ar: Record<UIKey, string> = {
     'وجدت خطأ؟ لديك درس يستحق التسجيل؟ المحتوى محفوظ في ملفات TypeScript بسيطة، فالتصحيح طلب دمج صغير بلا حاجة لتعلّم نظام إدارة محتوى.',
   'about.contactTitle': 'التواصل',
   'about.contactBody': 'للتصحيحات أو أسئلة الترخيص أو إرسال رابط ترجمتك:',
+  'contact.emailLink': 'أرسل بريدًا إلكترونيًا',
+  'contact.note': 'يبقى العنوان مخفيًا عن روبوتات البريد المزعج — النقر يفتح تطبيق بريدك.',
 
   'footer.built': 'موقع ثابت مبني بـ Astro ومُستضاف مجانًا.',
   'footer.license': 'المحتوى منشور برخصة CC BY 4.0',

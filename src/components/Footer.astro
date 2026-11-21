@@ -2,6 +2,7 @@
 import { useTranslations, path, type Lang } from '../i18n/utils';
 import { categories } from '../data/categories';
 import { site } from '../data/site';
+import EmailLink from './EmailLink.astro';
 import Logo from './Logo.astro';
 
 interface Props {
@@ -20,12 +21,11 @@ const year = new Date().getFullYear();
       <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
         {tr('site.tagline')}
       </p>
-      <a
-        href={`mailto:${site.email}`}
+      <EmailLink
+        label={tr('contact.emailLink')}
+        fallbackHref={path(lang, '/about')}
         class="mt-4 inline-block text-sm font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600 dark:text-brand-300"
-      >
-        {site.email}
-      </a>
+      />
     </div>
 
     <div>
