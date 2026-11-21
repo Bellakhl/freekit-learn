@@ -5,7 +5,7 @@ export const site = {
   name: { en: 'FreeKit', ar: 'فري كِت' } as Localized,
 
   /** Replace with a real address you actually read. */
-  email: 'hello@freekit.example.com',
+  email: 'bellakhl33@gmail.com',
 
   /** First year the site was published — used in the footer. */
   since: 2026,
