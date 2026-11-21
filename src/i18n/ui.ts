@@ -86,8 +86,7 @@ const en = {
   'tutorial.links': 'Official links',
   'tutorial.watch': 'Watch the lesson',
   'tutorial.videoPending':
-    'The video for this lesson is being recorded. In the meantime, the outline below is the full lesson content — and YouTube has related walkthroughs.',
-  'tutorial.searchOnYoutube': 'Find related videos on YouTube',
+    'The video for this lesson is still being recorded. Everything below is the complete written lesson — you can follow it without watching anything.',
   'tutorial.related': 'Next up',
   'tutorial.prev': 'Previous lesson',
   'tutorial.next': 'Next lesson',
@@ -234,8 +233,7 @@ const ar: Record<UIKey, string> = {
   'tutorial.links': 'روابط رسمية',
   'tutorial.watch': 'شاهد الدرس',
   'tutorial.videoPending':
-    'فيديو هذا الدرس قيد التسجيل. في الأثناء، مخطط الدرس أدناه يحتوي المحتوى الكامل، ويوتيوب فيه شروحات مشابهة.',
-  'tutorial.searchOnYoutube': 'ابحث عن فيديوهات مشابهة على يوتيوب',
+    'فيديو هذا الدرس قيد التسجيل. كل ما أدناه هو الدرس المكتوب كاملًا، ويمكنك متابعته دون مشاهدة أي شيء.',
   'tutorial.related': 'التالي',
   'tutorial.prev': 'الدرس السابق',
   'tutorial.next': 'الدرس التالي',

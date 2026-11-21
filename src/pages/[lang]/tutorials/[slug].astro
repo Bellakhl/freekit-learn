@@ -34,10 +34,6 @@ const related = tutorialsByDate
   .filter((t) => t.slug !== tutorial.slug && t.category === tutorial.category)
   .slice(0, 3);
 
-const youtubeSearch = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-  `${tutorial.title[lang]} tutorial`,
-)}`;
-
 const meta = [
   { value: tr(`levels.${tutorial.level}`) },
   { value: `${tutorial.minutes} ${tr('tutorial.minutes')}` },
@@ -111,34 +107,13 @@ const meta = [
                 </div>
               </div>
             ) : (
-              <a
-                href={youtubeSearch}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group relative flex aspect-video flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 p-4 text-center sm:gap-4 sm:p-6 dark:border-slate-800"
-              >
-                <div
-                  class="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_0%,rgba(99,102,241,0.45),transparent_70%)]"
-                  aria-hidden="true"
-                >
-                </div>
-                <span
-                  class="relative grid h-16 w-16 place-items-center rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur transition group-hover:scale-105 group-hover:bg-white/20"
-                >
-                  <svg viewBox="0 0 24 24" fill="currentColor" class="ms-1 h-7 w-7 text-white" aria-hidden="true">
-                    <path d="M8 5.5v13l11-6.5L8 5.5Z"></path>
-                  </svg>
-                </span>
-                <span class="relative max-w-md text-sm leading-relaxed text-slate-300">
-                  {tr('tutorial.videoPending')}
-                </span>
-                <span class="relative inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900">
-                  {tr('tutorial.searchOnYoutube')}
-                  <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 rtl:-scale-x-100" aria-hidden="true">
-                    <path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-              </a>
+              <p class="flex items-start gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-600 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+                <svg viewBox="0 0 24 24" fill="none" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M10.5 9.5v5l4-2.5-4-2.5Z" fill="currentColor" />
+                </svg>
+                <span>{tr('tutorial.videoPending')}</span>
+              </p>
             )
           }
         </section>
