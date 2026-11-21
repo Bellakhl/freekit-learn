@@ -596,6 +596,69 @@ export const tutorials: Tutorial[] = [
     resources: ['seo-audit', 'landing-page'],
     keywords: ['seo', 'search', 'google', 'traffic', 'بحث', 'ظهور'],
   },
+  {
+    slug: 'opencode-basics',
+    category: 'ai',
+    level: 'beginner',
+    minutes: 30,
+    date: '2026-11-21',
+    title: {
+      en: 'OpenCode from zero: install it, run it, and find the docs',
+      ar: 'OpenCode من الصفر: ثبّته، شغّله، واعرف أين تجد التوثيق',
+    },
+    summary: {
+      en: 'An open-source coding agent that runs in your terminal and works on your own files. In half an hour you install it, start a first session, and learn where the documentation lives — so you stop guessing and start asking.',
+      ar: 'وكيل برمجة مفتوح المصدر يعمل في الطرفية على ملفاتك أنت. في نصف ساعة تثبّته وتبدأ أول جلسة وتتعلّم أين يعيش التوثيق، لتتوقّف عن التخمين وتبدأ بالسؤال.',
+    },
+    learn: {
+      en: [
+        'Install OpenCode on Windows, macOS or Linux and start it inside any project folder',
+        'Connect a model provider and switch models without leaving the keyboard',
+        'Attach files with @, run shell commands with !, and undo a bad change',
+        'Find the exact documentation page for any feature in under a minute',
+      ],
+      ar: [
+        'تثبيت OpenCode على ويندوز أو ماك أو لينكس وتشغيله داخل أي مجلّد مشروع',
+        'ربط مزوّد نموذج والتبديل بين النماذج دون مغادرة لوحة المفاتيح',
+        'إرفاق الملفات بـ @ وتنفيذ أوامر الطرفية بـ ! والتراجع عن تغيير سيئ',
+        'الوصول إلى صفحة التوثيق الدقيقة لأي ميزة في أقل من دقيقة',
+      ],
+    },
+    steps: {
+      en: [
+        'Install it. On Windows, open PowerShell and run npm install -g @opencode/cli; on macOS or Linux the fastest route is curl -fsSL https://opencode.ai/v2/install | bash. No package manager? Download the standalone binary for your platform from the docs.',
+        'Make a throwaway folder, open a terminal in it and run opencode. The full-screen interface opens in that folder — a directory is all it needs to start.',
+        'Connect a model before you type anything. Press / and choose /connect, then sign in to a provider you already use, or a free tier. Nothing works until one model is connected.',
+        'Ask one small question you can check: “what does this folder contain?” Small first prompts teach you what the agent can actually see.',
+        'Attach a file with @. Type @ and the file list appears; keep typing to narrow it. @src/index.js attaches the file, @src/index.js#10-40 attaches only lines 10 to 40.',
+        'Run a command with !. Start an empty prompt with ! and the line becomes a shell command — !git status — and the output stays in the conversation.',
+        'Learn four keys: / for the command list, Ctrl+X then M for models, Shift+Tab to cycle agents, and Ctrl+P for every action on the current screen.',
+        'Try something risky, then undo it. Ctrl+X then U reverts the last message and all the work after it; Ctrl+X then R brings it back. That is your safety net while learning.',
+        'Open the config file. Global settings live in ~/.config/opencode/opencode.json, per-project settings in opencode.json next to your code. Run opencode debug paths to print the exact location on your machine. Changes apply on save, without a restart.',
+        'Bookmark two pages: opencode.ai/docs for the guide, and opencode.ai/docs/llms.txt for a plain-text map of every page. The cheat sheet below lists the eight pages worth reading first.',
+      ],
+      ar: [
+        'ثبّته. في ويندوز افتح PowerShell ونفّذ ‎npm install -g @opencode/cli‎، وفي ماك أو لينكس أسرع طريق هو ‎curl -fsSL https://opencode.ai/v2/install | bash‎. لا تستخدم مدير حزم؟ نزّل الملف التنفيذي المستقل لنظامك من صفحة التوثيق.',
+        'أنشئ مجلّدًا للتجربة، وافتح طرفية فيه، ونفّذ opencode. تُفتح الواجهة الكاملة داخل ذلك المجلّد — مجلّد واحد يكفي للبدء.',
+        'اربط نموذجًا قبل أن تكتب. اضغط / واختر ‎/connect‎، ثم سجّل الدخول إلى مزوّد تستخدمه أصلًا أو إلى خطة مجانية. لا شيء يعمل قبل ربط نموذج واحد.',
+        'اسأل سؤالًا صغيرًا قابلًا للتحقّق: «ماذا يحتوي هذا المجلّد؟» الأسئلة الأولى الصغيرة تعلّمك ما يراه الوكيل فعلًا.',
+        'أرفق ملفًا بـ @. اكتب @ فتظهر قائمة الملفات، وواصل الكتابة لتضييقها. ‎@src/index.js‎ يرفق الملف، و‎@src/index.js#10-40‎ يرفق الأسطر من 10 إلى 40 فقط.',
+        'نفّذ أمرًا بـ !. ابدأ سطرًا فارغًا بـ ! فيتحوّل إلى أمر طرفية — !git status — ويبقى الناتج في المحادثة.',
+        'احفظ أربعة اختصارات: / لقائمة الأوامر، وCtrl+X ثم M للنماذج، وShift+Tab للتنقّل بين الوكلاء، وCtrl+P لكل إجراء متاح في الشاشة الحالية.',
+        'جرّب شيئًا خطِرًا ثم تراجع عنه. Ctrl+X ثم U يلغي آخر رسالة وكل ما جرى بعدها، وCtrl+X ثم R يعيده. هذه شبكة أمانك أثناء التعلّم.',
+        'افتح ملف الإعدادات. الإعدادات العامة في ‎~/.config/opencode/opencode.json‎، وإعدادات المشروع في opencode.json بجانب الكود. نفّذ opencode debug paths لطباعة المسار الدقيق على جهازك. التغييرات تُطبَّق عند الحفظ دون إعادة تشغيل.',
+        'احفظ صفحتين في المفضّلة: opencode.ai/docs للدليل، وopencode.ai/docs/llms.txt لخريطة نصية لكل الصفحات. ورقة الغش أدناه تسرد الصفحات الثماني التي تستحق القراءة أولًا.',
+      ],
+    },
+    resources: ['opencode-cheatsheet'],
+    links: [
+      { label: { en: 'Documentation home', ar: 'الصفحة الرئيسية للتوثيق' }, href: 'https://opencode.ai/docs/' },
+      { label: { en: 'Terminal interface and keys', ar: 'واجهة الطرفية والاختصارات' }, href: 'https://opencode.ai/docs/cli/tui/' },
+      { label: { en: 'Configuration reference', ar: 'مرجع الإعدادات' }, href: 'https://opencode.ai/docs/config/' },
+      { label: { en: 'Plain-text index of all docs', ar: 'فهرس نصي لكل صفحات التوثيق' }, href: 'https://opencode.ai/docs/llms.txt' },
+    ],
+    keywords: ['opencode', 'ai coding', 'terminal', 'cli', 'agent', 'documentation', 'أوبن كود', 'طرفية', 'وكيل', 'توثيق'],
+  },
 ];
 
 export const tutorialMap = new Map(tutorials.map((t) => [t.slug, t]));

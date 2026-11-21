@@ -83,6 +83,7 @@ const en = {
   'tutorial.learn': "What you'll be able to do",
   'tutorial.steps': 'Step by step',
   'tutorial.resources': 'Templates used in this lesson',
+  'tutorial.links': 'Official links',
   'tutorial.watch': 'Watch the lesson',
   'tutorial.videoPending':
     'The video for this lesson is being recorded. In the meantime, the outline below is the full lesson content — and YouTube has related walkthroughs.',
@@ -230,6 +231,7 @@ const ar: Record<UIKey, string> = {
   'tutorial.learn': 'ما ستتمكّن منه بعد الدرس',
   'tutorial.steps': 'الخطوات',
   'tutorial.resources': 'قوالب مستخدمة في هذا الدرس',
+  'tutorial.links': 'روابط رسمية',
   'tutorial.watch': 'شاهد الدرس',
   'tutorial.videoPending':
     'فيديو هذا الدرس قيد التسجيل. في الأثناء، مخطط الدرس أدناه يحتوي المحتوى الكامل، ويوتيوب فيه شروحات مشابهة.',

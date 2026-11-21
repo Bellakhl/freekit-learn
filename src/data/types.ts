@@ -17,6 +17,12 @@ export interface Category {
   tint: string;
 }
 
+export interface TutorialLink {
+  label: Localized;
+  /** Absolute URL — opens in a new tab. */
+  href: string;
+}
+
 export interface Tutorial {
   slug: string;
   category: CategoryKey;
@@ -38,6 +44,8 @@ export interface Tutorial {
   steps: LocalizedList;
   /** Slugs of templates used in the lesson. */
   resources?: string[];
+  /** Official documentation or download links shown in the sidebar. */
+  links?: TutorialLink[];
   /** Extra words that should match in search, in any language. */
   keywords?: string[];
 }

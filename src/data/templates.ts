@@ -232,6 +232,31 @@ export const templates: Template[] = [
     },
     keywords: ['form', 'client', 'freelance', 'نموذج', 'عملاء', 'فريلانس'],
   },
+  {
+    slug: 'opencode-cheatsheet',
+    category: 'ai',
+    format: 'Markdown',
+    file: '/templates/opencode-cheatsheet.md',
+    tutorial: 'opencode-basics',
+    title: { en: 'OpenCode starter cheat sheet', ar: 'ورقة غش OpenCode للبداية' },
+    summary: {
+      en: 'One page with the install commands, a five-minute first session, the key bindings worth memorising, config paths and a map of the documentation — including which page answers which question.',
+      ar: 'صفحة واحدة تجمع أوامر التثبيت وأول جلسة في خمس دقائق واختصارات لوحة المفاتيح التي تستحق الحفظ ومسارات الإعدادات وخريطة التوثيق، مع بيان أي صفحة تجيب عن أي سؤال.',
+    },
+    includes: {
+      en: [
+        'Install commands for Windows, macOS and Linux',
+        'The ten documentation pages you will actually open',
+        'A first-week checklist to tick off',
+      ],
+      ar: [
+        'أوامر التثبيت لويندوز وماك ولينكس',
+        'صفحات التوثيق العشر التي ستفتحها فعلًا',
+        'قائمة أول أسبوع لتأشير ما أنجزته',
+      ],
+    },
+    keywords: ['opencode', 'cheat sheet', 'cli', 'documentation', 'ورقة غش', 'توثيق'],
+  },
 ];
 
 export const templateMap = new Map(templates.map((t) => [t.slug, t]));
