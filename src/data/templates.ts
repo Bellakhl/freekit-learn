@@ -257,6 +257,31 @@ export const templates: Template[] = [
     },
     keywords: ['opencode', 'cheat sheet', 'cli', 'documentation', 'ورقة غش', 'توثيق'],
   },
+  {
+    slug: 'opencode-windows-setup',
+    category: 'code',
+    format: 'Markdown',
+    file: '/templates/opencode-windows-setup.md',
+    tutorial: 'opencode-windows-install',
+    title: { en: 'OpenCode Windows setup sheet', ar: 'ورقة إعداد OpenCode على ويندوز' },
+    summary: {
+      en: 'Pre-flight checks, both install routes, a table of the four Windows error messages with the one-line fix for each, and a ten-minute checklist.',
+      ar: 'فحوصات قبل البدء، وطريقتا التثبيت، وجدول برسائل الخطأ الأربع في ويندوز مع الحلّ المختصر لكل واحدة، وقائمة تحقّق من عشر دقائق.',
+    },
+    includes: {
+      en: [
+        'npm and standalone-zip install routes, side by side',
+        'Error → cause → fix table for the four common failures',
+        'PATH and PowerShell guidance that does not require guesswork',
+      ],
+      ar: [
+        'طريقتا التثبيت جنبًا إلى جنب: npm والملف المضغوط',
+        'جدول: رسالة الخطأ ثم السبب ثم الحلّ لأشهر أربعة أعطال',
+        'إرشاد PATH وPowerShell دون تخمين',
+      ],
+    },
+    keywords: ['opencode', 'windows', 'install', 'setup', 'تثبيت', 'ويندوز'],
+  },
 ];
 
 export const templateMap = new Map(templates.map((t) => [t.slug, t]));

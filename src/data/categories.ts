@@ -15,8 +15,8 @@ export const categories: Category[] = [
     key: 'code',
     label: { en: 'Code', ar: 'البرمجة' },
     blurb: {
-      en: 'Small websites that load fast and cost nothing.',
-      ar: 'مواقع صغيرة سريعة التحميل وبلا تكلفة.',
+      en: 'Websites, developer tools and the terminal commands behind them.',
+      ar: 'مواقع وأدوات للمطوّرين وأوامر الطرفية التي تقف خلفها.',
     },
     emoji: '💻',
     tint: 'from-sky-500 to-indigo-500',
