@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreeKit — OpenCode on Windows (motion)</title>
+<style>
+  :root{
+    --bg:#0B1020;
+    --card:#111A33;
+    --line:rgba(255,255,255,.09);
+    --text:#FFFFFF;
+    --muted:#94A3B8;
+    --brand:#4F46E5;
+    --brand2:#818CF8;
+    --green:#10B981;
+    --rose:#F43F5E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#05070f;overflow:hidden}
+  body{
+    font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  body.playing{cursor:none}
+  #stage{position:fixed;inset:0;overflow:hidden}
+  #frame{
+    position:absolute;
+    left:50%;top:50%;
+    width:1920px;height:1080px;
+    background:var(--bg);
+    overflow:hidden;
+    transform-origin:center center;
+    transform:translate(-50%,-50%);
+  }
+  /* used only by the #t= test mode so nothing fades in mid-screenshot */
+  body.instant *, body.instant *::after{transition:none !important}
+
+  /* ---------- scenes ---------- */
+  .scene{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    opacity:0;
+    transition:opacity .28s ease;
+    padding:120px;
+  }
+  .scene.on{opacity:1}
+
+  /* ---------- timed elements ---------- */
+  [data-at]{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .34s ease, transform .34s cubic-bezier(.2,.7,.2,1);
+  }
+  [data-at].in{opacity:1;transform:none}
+  [data-at].plain{transform:none}
+  [data-at].dim{opacity:.28 !important}
+
+  /* ---------- type ---------- */
+  h1{font-size:126px;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+  .h2{font-size:60px;font-weight:600;letter-spacing:-.02em;text-align:center}
+  .sub{font-size:34px;color:var(--muted);margin-top:30px;text-align:center}
+  .mono{font-family:"Cascadia Code",Consolas,"Courier New",monospace}
+  .xl{font-size:50px}
+  .big{font-size:64px}
+  .brand{color:var(--brand2)}
+  .green{color:var(--green)}
+  .muted{color:var(--muted)}
+
+  /* ---------- layout ---------- */
+  .row{display:flex;align-items:center;gap:44px}
+  .gap{gap:64px}
+  .stack{display:flex;flex-direction:column;align-items:center;gap:40px}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:34px 46px;
+    display:flex;align-items:center;gap:28px;
+  }
+  .mini{
+    flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:12px;width:340px;height:210px;padding:36px 40px;
+  }
+  .k{font-size:22px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .v{font-size:30px;color:#E2E8F0}
+
+  .code{min-width:760px;justify-content:center}
+  .wide{min-width:1180px}
+  .cmd{flex-direction:column;align-items:center;gap:18px;width:520px;height:220px;justify-content:center}
+  .res{font-size:28px;color:var(--muted);display:flex;align-items:center;gap:12px}
+
+  .ok{color:var(--green);font-weight:700}
+  .x{color:var(--rose);font-size:46px;font-weight:700;line-height:1}
+
+  .err{border-color:rgba(244,63,94,.55);min-width:1400px;align-items:flex-start}
+  .err .lines{display:flex;flex-direction:column;gap:10px}
+  .okcard{border-color:rgba(16,185,129,.55);min-width:1100px;justify-content:center}
+
+  .box{
+    width:400px;height:190px;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    padding:24px;text-align:center;
+  }
+  .box .v{white-space:nowrap}
+
+  /* ---------- arrows ---------- */
+  .arrow{width:96px;height:2px;position:relative;border-radius:2px;
+    background:linear-gradient(90deg,var(--brand) 0%,var(--brand2) 100%)}
+  .arrow::after{
+    content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);
+    border-left:13px solid var(--brand2);
+    border-top:7px solid transparent;border-bottom:7px solid transparent;
+  }
+  .arrow.broken{
+    background:repeating-linear-gradient(90deg,var(--rose) 0 9px,transparent 9px 18px);
+  }
+  .arrow.broken::after{border-left-color:var(--rose)}
+  .arrow.broken.fixed{background:linear-gradient(90deg,var(--green) 0%,var(--green) 100%)}
+  .arrow.broken.fixed::after{border-left-color:var(--green)}
+
+  /* ---------- overlay ---------- */
+  #overlay{
+    position:fixed;inset:0;display:grid;place-items:center;
+    background:#05070f;
+    transition:opacity .3s ease;
+    z-index:10;
+  }
+  #overlay.hidden{opacity:0;pointer-events:none}
+  .ov{text-align:center;max-width:720px}
+  .ov .dot{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 28px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+  }
+  .ov h2{font-size:40px;font-weight:600;letter-spacing:-.02em}
+  .ov p{margin-top:16px;color:var(--muted);font-size:20px;line-height:1.7}
+  kbd{
+    background:#151d33;border:1px solid var(--line);border-radius:6px;
+    padding:2px 8px;font-family:inherit;font-size:18px;color:#E2E8F0;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="frame">
+
+    <!-- 1. hook -->
+    <section class="scene" data-start="0" data-end="6">
+      <h1 data-at="0.30">Install OpenCode</h1>
+      <h1 class="brand" data-at="0.75">on Windows</h1>
+      <p class="sub" data-at="1.55">in four commands</p>
+    </section>
+
+    <!-- 2. what it is -->
+    <section class="scene" data-start="6" data-end="18.2">
+      <div class="row">
+        <div class="card mini" data-at="6.35">
+          <span class="k">Folder</span>
+          <span class="v mono">C:\code</span>
+        </div>
+        <span class="arrow plain" data-at="6.95"></span>
+        <div class="card mini" data-at="7.35">
+          <span class="k">Model</span>
+          <span class="v">your account</span>
+        </div>
+        <span class="arrow plain" data-at="7.95"></span>
+        <div class="card mini" data-at="8.35">
+          <span class="k">Edit</span>
+          <span class="v">your files</span>
+        </div>
+      </div>
+      <p class="sub" data-at="9.40">reads the folder &middot; asks a model &middot; edits files</p>
+    </section>
+
+    <!-- 3. two checks -->
+    <section class="scene" data-start="18.2" data-end="30.2">
+      <div class="row gap">
+        <div class="card cmd" data-at="18.45">
+          <span class="mono big">node -v</span>
+          <span class="res" data-at="20.30"><span class="ok">&#10003;</span> v20 or newer</span>
+        </div>
+        <div class="card cmd" data-at="19.10">
+          <span class="mono big">npm -v</span>
+          <span class="res" data-at="21.05"><span class="ok">&#10003;</span> comes with Node</span>
+        </div>
+      </div>
+      <p class="sub" data-at="22.40">two checks before anything else</p>
+    </section>
+
+    <!-- 4. the command -->
+    <section class="scene" data-start="30.2" data-end="44.2">
+      <div class="stack">
+        <div class="card code wide" data-at="30.45" data-dim-at="34.45">
+          <span class="mono xl">npm install -g @opencode/cli</span>
+        </div>
+        <div class="card code wide" data-at="34.85">
+          <span class="mono xl muted">opencode --version</span>
+          <span class="mono xl brand">&rarr;</span>
+          <span class="mono xl green">2.4.0</span>
+          <span class="ok big" data-at="36.60">&#10003;</span>
+        </div>
+      </div>
+      <p class="sub" data-at="38.60">close the terminal &middot; open a new one &middot; then check</p>
+    </section>
+
+    <!-- 5. error one -->
+    <section class="scene" data-start="44.2" data-end="58.2">
+      <div class="stack">
+        <div class="card err" data-at="44.45" data-dim-at="48.55">
+          <span class="x">&#10005;</span>
+          <div class="lines">
+            <span class="mono big">npm.ps1 cannot be loaded</span>
+            <span class="muted" style="font-size:30px">because running scripts is disabled on this system</span>
+          </div>
+        </div>
+        <div class="card okcard" data-at="49.20">
+          <span class="ok big">&#10003;</span>
+          <span class="mono xl">npm.cmd install -g @opencode/cli</span>
+        </div>
+      </div>
+      <p class="sub" data-at="52.60">same install &mdash; no policy change</p>
+    </section>
+
+    <!-- 6. error two -->
+    <section class="scene" data-start="58.2" data-end="72.2">
+      <div class="row">
+        <div class="box" data-at="58.45">
+          <span class="k">npm folder</span>
+          <span class="v mono" style="font-size:20px">&hellip;\AppData\Roaming\npm</span>
+        </div>
+        <span class="arrow plain" data-at="59.20"></span>
+        <div class="box" data-at="59.55">
+          <span class="k">PATH</span>
+          <span class="v">user variables</span>
+        </div>
+        <span class="arrow plain broken" data-at="60.35" data-fix-at="63.60"></span>
+        <div class="box" data-at="60.80">
+          <span class="k">terminal</span>
+          <span class="v mono">opencode</span>
+        </div>
+      </div>
+      <p class="sub" data-at="64.60">then reopen the terminal &mdash; open windows never see the change</p>
+    </section>
+
+    <!-- 7. outro -->
+    <section class="scene" data-start="72.2" data-end="999">
+      <p class="h2" data-at="72.45">Full written steps + free setup sheet</p>
+      <p class="mono brand big" data-at="73.30" style="margin-top:22px">freekit-learn.netlify.app</p>
+      <p class="sub" data-at="74.40">Next: connect a free model</p>
+    </section>
+
+  </div>
+</div>
+
+<div id="overlay">
+  <div class="ov">
+    <div class="dot"></div>
+    <h2>OpenCode on Windows</h2>
+    <p>
+      <kbd>Space</kbd> play &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>F</kbd> fullscreen &nbsp; <kbd>Esc</kbd> reset<br>
+      75 seconds &middot; record this window at 1920&times;1080
+    </p>
+  </div>
+</div>
+
+<script>
+  const frame   = document.getElementById('frame');
+  const overlay = document.getElementById('overlay');
+  const scenes  = [...document.querySelectorAll('.scene')];
+  const timed   = [...document.querySelectorAll('[data-at]')];
+  const dims    = [...document.querySelectorAll('[data-dim-at]')];
+  const fixes   = [...document.querySelectorAll('[data-fix-at]')];
+  const END = 78;
+
+  let elapsed = 0;
+  let playing = false;
+  let last    = 0;
+  let started = false;
+
+  function fit(){
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    frame.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+
+  function render(){
+    for (const sc of scenes){
+      const a = +sc.dataset.start, b = +sc.dataset.end;
+      sc.classList.toggle('on', elapsed >= a && elapsed < b);
+    }
+    for (const el of timed) el.classList.toggle('in', elapsed >= +el.dataset.at);
+    for (const el of dims)  el.classList.toggle('dim', elapsed >= +el.dataset.dimAt);
+    for (const el of fixes) el.classList.toggle('fixed', elapsed >= +el.dataset.fixAt);
+  }
+
+  function loop(now){
+    if (playing){
+      elapsed += (now - last) / 1000;
+      last = now;
+      if (elapsed >= END){ elapsed = END; playing = false; document.body.classList.remove('playing'); }
+      render();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function play(){
+    if (elapsed >= END) elapsed = 0;
+    started = true;
+    overlay.classList.add('hidden');
+    document.body.classList.add('playing');
+    playing = true;
+    last = performance.now();
+    render();
+  }
+
+  function toggle(){
+    if (playing){ playing = false; document.body.classList.remove('playing'); }
+    else play();
+  }
+
+  function reset(){
+    playing = false;
+    elapsed = 0;
+    started = false;
+    document.body.classList.remove('playing');
+    overlay.classList.remove('hidden');
+    render();
+  }
+
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space'){ e.preventDefault(); toggle(); }
+    else if (e.key === 'r' || e.key === 'R'){ elapsed = 0; play(); }
+    else if (e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (e.key === 'Escape'){ if (!document.fullscreenElement) reset(); }
+  });
+
+  // test mode: open with #t=48 to jump to a moment
+  const jump = location.hash.match(/t=([\d.]+)/);
+  if (jump){
+    elapsed = +jump[1];
+    started = true;
+    document.body.classList.add('instant');
+    overlay.classList.add('hidden');
+    document.body.classList.add('playing');
+    render();
+  }
+
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>
