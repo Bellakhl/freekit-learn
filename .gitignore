@@ -5,3 +5,10 @@ dist/
 .env.production
 .DS_Store
 *.log
+
+# motion-graphics pipeline: rendered frames, videos and scratch output stay local
+content-kit/motion/out/
+content-kit/motion/check/
+content-kit/motion/render/node_modules/
+content-kit/motion/audio/segments/
+content-kit/motion/audio/sample-*.mp3

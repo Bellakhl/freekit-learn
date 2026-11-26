@@ -1,0 +1,13 @@
+{
+  "name": "motion-render",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Renders the motion-graphics HTML animations to video, frame-accurate.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

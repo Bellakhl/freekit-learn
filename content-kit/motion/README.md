@@ -1,77 +1,109 @@
-# How to record the animation
+# OpenCode on Windows — the 78-second motion video
 
-Open `01-opencode-windows.html` by double-clicking it. It plays in your browser —
-no install, no editor, no build step.
+Everything here produces the video from plain text. No screen recorder, no editor,
+no manual syncing.
 
----
-
-## Keys
-
-| Key | Does |
-| --- | --- |
-| `Space` | Play / pause |
-| `R` | Restart from the beginning |
-| `F` | Fullscreen (do this before recording) |
-| `Esc` | Back to the start screen |
-
-Press `F` first, then `Space`. The mouse cursor hides itself while playing, so
-nothing floats across the frame.
+```
+motion/
+  01-opencode-windows.html   the animation (open it to preview)
+  audio/                     the voiceover: script + generated MP3s
+  render/                    the renderer (Playwright, headless Chrome)
+  out/                        finished videos land here
+```
 
 ---
 
-## Recording it (Windows, no software needed)
+## Watch it
 
-1. Open the file → press `F` → you see the title card
-2. Press `Win` + `Alt` + `R` to start Xbox Game Bar recording
-3. Press `Space` — the animation starts
-4. Speak the lines from `../01-opencode-windows-motion.md` as the scenes appear
-5. When the outro has held for ~3 seconds, press `Win` + `Alt` + `R` to stop
-6. The file lands in `Videos\Captures`
+Double-click `out/opencode-windows-en.mp4`. That is the finished video: 1920x1080,
+30 fps, English narration, ready to upload.
 
-If you fumble a line, press `R` and start again — 78 seconds is cheap. One clean
-take beats ten cut ones.
-
-**If you'd rather not speak while animating:** record silently, then put the video
-in CapCut, add the voice track, and align the narration to the timings below.
-Slower to sync, but no ruined takes.
+(You can also open `01-opencode-windows.html` in a browser and press `Space` — that
+is the live preview with no sound.)
 
 ---
 
-## Timings (for narration, or for cutting)
+## How the voice was made
 
-| Scene | Starts | Ends | Line to say |
+The narration is generated, not recorded. `audio/make_voiceover.py` holds the
+script as a list — one entry per scene, each with its own time window taken from
+the animation.
+
+It does three things:
+
+1. speaks each line with a neural voice (`en-US-GuyNeural`, `ar-EG-SalmaNeural`)
+2. **checks the line fits its scene** — if it runs long, it raises the speaking
+   rate until it does, and tells you the rate it used
+3. lays the clips onto a silent 78-second timeline and normalises the loudness
+
+Current result — every line fits, nothing overlaps:
+
+| Scene | Slot | English | Arabic |
 | --- | --- | --- | --- |
-| Hook | 0:00 | 0:06 | "Four commands, and OpenCode runs on your Windows machine. Two errors will try to stop you — I'll show both." |
-| What it is | 0:06 | 0:18 | "It's a coding agent that lives in your terminal. It reads the folder you start it in, sends what it needs to a model, and edits the files when you ask." |
-| Two checks | 0:18 | 0:30 | "Two checks before anything else. Node, version twenty or newer. npm, which comes with it." |
-| The command | 0:30 | 0:44 | "One command installs it globally. Then close the terminal, open a new one, and check the version. You want a two." |
-| Error one | 0:44 | 0:58 | "Error one. PowerShell blocks the script that runs npm. Don't change your system policy — just type npm.cmd instead. Same install, no permission needed." |
-| Error two | 0:58 | 1:12 | "Error two. The folder where npm puts its programs isn't on your PATH. Add it, then reopen the terminal — a window that's already open never sees the change." |
-| Outro | 1:12 | 1:18 | "Written steps and a free setup sheet are linked below. Next video: connecting a free model." |
+| Hook | 5.5 s | 4.15 s | 5.50 s |
+| What it is | 11.7 s | 9.36 s | 11.35 s |
+| Two checks | 11.5 s | 11.11 s | 10.92 s |
+| The command | 13.5 s | 12.14 s | 12.82 s |
+| Error one | 13.5 s | 12.12 s | 13.06 s |
+| Error two | 13.5 s | 12.43 s | 13.46 s |
+| Outro | 5.3 s | 3.89 s | 4.97 s |
+
+### Change a line
+
+Open `audio/make_voiceover.py`, find the scene's `"en":` text, rewrite it, save.
+Then, in the terminal:
+
+```
+cd content-kit/motion/audio
+python make_voiceover.py
+cd ../render
+node render.mjs ../01-opencode-windows.html --audio ../audio/voiceover-en.mp3 --out ../out/opencode-windows-en.mp4
+```
+
+Both files are rebuilt in about two minutes.
+
+### Change the voice
+
+In `make_voiceover.py`, edit `VOICES`. Run `python -m edge_tts --list-voices` to
+see every available voice. `sample-*.mp3` in the same folder lets you compare
+before committing.
 
 ---
 
-## Checking a single scene without waiting
+## How the video is made
 
-Add `#t=` and a number of seconds to the address:
+`render/render.mjs` opens the animation in a headless Chrome, starts it, and
+records through DevTools — every frame arrives with a timestamp, so picture and
+voice line up exactly, with none of the drift a screen recorder gives you.
+
+It then re-times the frames to a constant 30 fps, encodes H.264, and attaches the
+voice track. The frame stream is fast (60 fps) wherever something moves and stops
+during still moments, which is why the raw capture is only ~800 frames.
+
+First-time setup, already done on this machine:
 
 ```
-...01-opencode-windows.html#t=48
+cd content-kit/motion/render
+npm install
+npx playwright install chromium
 ```
-
-That freezes on the error-one scene. Useful for screenshots or for checking text
-before you record. Reload the page after changing the number.
 
 ---
 
-## Making changes
+## Arabic
 
-Everything is plain text inside the HTML file:
+`audio/voiceover-ar.mp3` exists and is timed identically. But the animation's
+on-screen text is English, so an Arabic voice over English cards looks wrong —
+a real Arabic version needs the HTML translated and mirrored right-to-left first.
+Ask me for that before publishing an Arabic cut.
 
-- **Wording** — search for the sentence and edit it
-- **Timing** — the `data-start` / `data-end` numbers on each `<section>`, and
-  `data-at` on each element (seconds from the beginning)
-- **Colours** — the `:root` block at the top
+---
 
-If a change is more than a sentence, ask me — I'll keep the timing consistent so
-scenes don't collide.
+## The old manual route (still works)
+
+Open the HTML, press `F` for fullscreen, `Win`+`Alt`+`R` to record with Xbox Game
+Bar, `Space` to play. Slower and drifts out of sync, but fine for a quick capture
+or a screenshot.
+
+`#t=48` at the end of the address freezes on the error-one scene — handy for
+stills.
