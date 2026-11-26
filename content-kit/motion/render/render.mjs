@@ -11,7 +11,7 @@
 
 import { spawn } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
@@ -119,7 +119,7 @@ async function main() {
   lines.push(`file '${usable[usable.length - 1].file}'`); // concat needs a final repeat
   await writeFile(resolve(framesDir, "concat.txt"), lines.join("\n"));
 
-  const silent = resolve(outDir, "silent.mp4");
+  const silent = resolve(outDir, `${basename(outFile, ".mp4")}-silent.mp4`);
   await run("ffmpeg", [
     "-y", "-v", "error",
     "-f", "concat", "-safe", "0", "-i", resolve(framesDir, "concat.txt"),

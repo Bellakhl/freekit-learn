@@ -5,21 +5,25 @@ no manual syncing.
 
 ```
 motion/
-  01-opencode-windows.html   the animation (open it to preview)
-  audio/                     the voiceover: script + generated MP3s
-  render/                    the renderer (Playwright, headless Chrome)
-  out/                        finished videos land here
+  01-opencode-windows.html      the English animation (open it to preview)
+  01-opencode-windows-ar.html   the Arabic animation, mirrored right-to-left
+  audio/                        the voiceover: script + generated MP3s
+  render/                       the renderer (Playwright, headless Chrome)
+  out/                          finished videos land here
 ```
 
 ---
 
-## Watch it
+## Watch them
 
-Double-click `out/opencode-windows-en.mp4`. That is the finished video: 1920x1080,
-30 fps, English narration, ready to upload.
+- `out/opencode-windows-en.mp4` — English text, English narration
+- `out/opencode-windows-ar.mp4` — Arabic text, Arabic narration
 
-(You can also open `01-opencode-windows.html` in a browser and press `Space` — that
-is the live preview with no sound.)
+Both are 1920x1080, 30 fps, 79 s, H.264 with stereo audio, ~2.5 MB, and ready to
+upload as-is.
+
+(You can also open either `.html` file in a browser and press `Space` — that is the
+live preview with no sound.)
 
 ---
 
@@ -92,10 +96,32 @@ npx playwright install chromium
 
 ## Arabic
 
-`audio/voiceover-ar.mp3` exists and is timed identically. But the animation's
-on-screen text is English, so an Arabic voice over English cards looks wrong —
-a real Arabic version needs the HTML translated and mirrored right-to-left first.
-Ask me for that before publishing an Arabic cut.
+`01-opencode-windows-ar.html` is the Arabic cut. Every card is translated, the
+whole layout is mirrored right-to-left, and the connecting arrows point left.
+Timings are identical, so it uses the same slots and the same render command:
+
+```
+cd content-kit/motion/render
+node render.mjs ../01-opencode-windows-ar.html --audio ../audio/voiceover-ar.mp3 --out ../out/opencode-windows-ar.mp4
+```
+
+Three deliberate exceptions to the translation:
+
+- **Commands and paths** (`npm install -g @opencode/cli`, `C:\code`) stay
+  left-to-right — marked `dir="ltr"` so the punctuation doesn't jump.
+- **The PowerShell error** stays in verbatim English, because that is exactly
+  what the viewer's own screen will show them.
+- **`PATH`** stays as `PATH` — it is the name of the Windows setting.
+
+### Checking before a full render
+
+Screenshots without waiting 80 seconds:
+
+```
+node check.mjs ../01-opencode-windows-ar.html 12 25 40 53 68 76
+```
+
+Output lands in `check/<file-name>/t<seconds>.jpg`.
 
 ---
 
