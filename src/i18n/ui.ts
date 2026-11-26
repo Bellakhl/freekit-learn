@@ -85,6 +85,7 @@ const en = {
   'tutorial.resources': 'Templates used in this lesson',
   'tutorial.links': 'Official links',
   'tutorial.watch': 'Watch the lesson',
+  'tutorial.playVideo': 'Play video',
   'tutorial.videoPending':
     'The video for this lesson is still being recorded. Everything below is the complete written lesson — you can follow it without watching anything.',
   'tutorial.related': 'Next up',
@@ -232,6 +233,7 @@ const ar: Record<UIKey, string> = {
   'tutorial.resources': 'قوالب مستخدمة في هذا الدرس',
   'tutorial.links': 'روابط رسمية',
   'tutorial.watch': 'شاهد الدرس',
+  'tutorial.playVideo': 'شغّل الفيديو',
   'tutorial.videoPending':
     'فيديو هذا الدرس قيد التسجيل. كل ما أدناه هو الدرس المكتوب كاملًا، ويمكنك متابعته دون مشاهدة أي شيء.',
   'tutorial.related': 'التالي',

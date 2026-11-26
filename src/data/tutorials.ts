@@ -664,7 +664,9 @@ export const tutorials: Tutorial[] = [
     category: 'code',
     level: 'beginner',
     minutes: 20,
-    date: '2026-11-23',
+    date: '2026-11-26',
+    youtubeId: 'LLkdf4W_uJM',
+    videoPoster: '/videos/opencode-windows-en.jpg',
     title: {
       en: 'Install OpenCode on Windows: a setup that survives a reboot',
       ar: 'تثبيت OpenCode على ويندوز: إعداد يبقى صالحًا بعد إعادة التشغيل',

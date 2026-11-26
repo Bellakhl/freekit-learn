@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import TutorialCard from '../../../components/TutorialCard.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
 import { getCategory } from '../../../data/categories';
 import { site } from '../../../data/site';
 import { getTemplate } from '../../../data/templates';
@@ -94,18 +95,12 @@ const meta = [
         <section aria-label={tr('tutorial.watch')}>
           {
             tutorial.youtubeId ? (
-              <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm dark:border-slate-800">
-                <div class="relative aspect-video">
-                  <iframe
-                    class="absolute inset-0 h-full w-full"
-                    src={`https://www.youtube-nocookie.com/embed/${tutorial.youtubeId}`}
-                    title={tutorial.title[lang]}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                  />
-                </div>
-              </div>
+              <VideoEmbed
+                youtubeId={tutorial.youtubeId}
+                title={tutorial.title[lang]}
+                poster={tutorial.videoPoster ?? `/videos/${tutorial.youtubeId}.jpg`}
+                playLabel={`${tr('tutorial.playVideo')}: ${tutorial.title[lang]}`}
+              />
             ) : (
               <p class="flex items-start gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-600 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
                 <svg viewBox="0 0 24 24" fill="none" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true">

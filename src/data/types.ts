@@ -35,9 +35,14 @@ export interface Tutorial {
   /**
    * YouTube video id (the part after `watch?v=`).
    * Leave undefined until the lesson is recorded — the page then shows
-   * a "video coming soon" panel with a YouTube search link.
+   * a short "video coming soon" note instead of a player.
    */
   youtubeId?: string;
+  /**
+   * Poster shown in the click-to-play player, relative to /public.
+   * Keep it self-hosted so no request reaches YouTube before the click.
+   */
+  videoPoster?: string;
   title: Localized;
   summary: Localized;
   learn: LocalizedList;
