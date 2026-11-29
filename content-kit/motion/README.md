@@ -35,17 +35,20 @@ All four are 1920x1080, 30 fps, H.264 with stereo audio, ~2.2 MB, and ready to
 upload as-is. Open any `.html` file in a browser and press `Space` for a silent
 preview.
 
+**English only from video 04 onward.** The Arabic cuts of 01–03 stay as they are;
+the pipeline no longer builds them unless a spec asks for it.
+
 ---
 
 ## Voiceover
 
 The narration is generated, not recorded. Each video has a spec in
 `audio/videos/<id>.json`: one entry per scene, with the scene's time window and
-the line in both languages.
+the English line.
 
 `audio/voiceover.py` does three things:
 
-1. speaks each line with a neural voice (`en-US-GuyNeural`, `ar-EG-SalmaNeural`)
+1. speaks each line with a neural voice (`en-US-GuyNeural`)
 2. **checks the line fits its window** — if it runs long, it raises the speaking
    rate until it does, and prints the rate it used
 3. lays the clips onto a silent timeline and normalises the loudness
@@ -55,16 +58,22 @@ cd content-kit/motion/audio
 python voiceover.py 02-opencode-basics
 ```
 
-Output: `voiceover-<id>-en.mp3`, `voiceover-<id>-ar.mp3`, plus one file per scene
-under `segments/<id>/<lang>/` (handy if you ever want to edit in CapCut).
+Output: `voiceover-<id>-en.mp3`, plus one file per scene under
+`segments/<id>/en/` (handy if you ever want to edit in CapCut).
 
 If a line keeps needing more than about 10% speed-up, it is too long — shorten
 the sentence in the JSON rather than letting it sound rushed.
 
+### Adding Arabic back for one video
+
+Add `"langs": ["en", "ar"]` to that spec. It needs an `ar` line per scene and an
+`ar` voice in `voices`; a separate `-ar.html` animation is what makes the video
+Arabic, since the visuals are rebuilt rather than dubbed.
+
 ### Change a line
 
-Edit the `en` or `ar` string in `videos/<id>.json`, then re-run the voiceover and
-the render (two commands, about two minutes).
+Edit the `en` string in `videos/<id>.json`, then re-run the voiceover and the
+render (two commands, about two minutes).
 
 ### Change the voice
 
@@ -112,7 +121,10 @@ Screenshots land in `check/<file-name>/t<seconds>.jpg`.
 
 ---
 
-## Arabic
+## Arabic (paused)
+
+Not part of the workflow for now — kept so the three existing Arabic cuts can be
+rebuilt or fixed. A new video is English only unless you say otherwise.
 
 The `-ar.html` files are real rebuilds, not dubs: every card is translated, the
 layout is mirrored right-to-left, and the connecting arrows point left. Timings

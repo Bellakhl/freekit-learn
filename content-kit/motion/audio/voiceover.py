@@ -6,6 +6,8 @@ Reads videos/<id>.json, which holds one line per scene plus the scene's time
 window. If a line runs past its window the speaking rate is raised until it
 fits, and the rate used is printed.
 
+English only by default. A spec opts into Arabic with "langs": ["en", "ar"].
+
 Outputs, under audio/:
     segments/<id>/<lang>/<scene>.mp3   one file per scene (also fine for CapCut)
     voiceover-<id>-<lang>.mp3          the full track, laid on the timeline
@@ -26,7 +28,7 @@ import edge_tts
 HERE = Path(__file__).parent
 LEAD = 0.35   # silence before speech starts in each scene
 MAX_RATE = 24  # never speed up more than this (%)
-LANGS = ("en", "ar")
+LANGS = ("en",)  # default; a spec overrides this with its own "langs" list
 
 
 def duration(path: Path) -> float:
@@ -96,8 +98,9 @@ def build_track(results: list[dict], lang: str, video: str, total: float) -> Pat
 
 async def main(video: str) -> int:
     spec = load(video)
+    langs = tuple(spec.get("langs", LANGS))
     problems = 0
-    for lang in LANGS:
+    for lang in langs:
         results = []
         for scene in spec["scenes"]:
             r = await fit(scene, lang, spec["voices"][lang], video)
