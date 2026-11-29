@@ -1,0 +1,55 @@
+{
+  "total": 78,
+  "voices": { "en": "en-US-GuyNeural", "ar": "ar-EG-SalmaNeural" },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "start": 0,
+      "end": 6,
+      "en": "OpenCode from zero. One folder, one command, first session.",
+      "ar": "OpenCode من الصفر: مجلّد واحد وأمر واحد."
+    },
+    {
+      "id": "02-start",
+      "start": 6,
+      "end": 18,
+      "en": "Open a terminal in any project folder and type opencode. It reads that folder and opens a full-screen interface. No project setup needed.",
+      "ar": "افتح طرفية في أي مجلّد مشروع، واكتب opencode. يقرأ المجلّد ويفتح واجهة كاملة، دون أي إعداد للمشروع."
+    },
+    {
+      "id": "03-connect",
+      "start": 18,
+      "end": 32,
+      "en": "Before you type anything, connect a model. Press slash, choose connect, and sign in to a provider you already use. Nothing works until one model is connected.",
+      "ar": "قبل أن تكتب أي شيء، اربط نموذجًا: اضغط الشرطة المائلة، واختر connect. لا شيء يعمل قبل ربط نموذج."
+    },
+    {
+      "id": "04-ask",
+      "start": 32,
+      "end": 44,
+      "en": "Ask something small you can check. What does this folder contain? Small first prompts teach you what the agent can actually see.",
+      "ar": "اسأل سؤالًا صغيرًا قابلًا للتحقّق: ماذا يحتوي هذا المجلّد؟ الأسئلة الصغيرة تعلّمك ما يراه الوكيل فعلًا."
+    },
+    {
+      "id": "05-shortcuts",
+      "start": 44,
+      "end": 58,
+      "en": "Two shortcuts do most of the work. At-sign attaches a file. Exclamation mark runs a shell command, and the output stays in the conversation.",
+      "ar": "اختصاران ينجزان معظم العمل: علامة @ ترفق ملفًا، وعلامة التعجّب تنفّذ أمر طرفية، ويبقى الناتج في المحادثة."
+    },
+    {
+      "id": "06-undo",
+      "start": 58,
+      "end": 70,
+      "en": "And a safety net. Control X, then U undoes the last message and everything after it. Control X, then R brings it back.",
+      "ar": "وشبكة أمان: Control X ثم U تلغي آخر رسالة وكل ما بعدها، وControl X ثم R يعيدها."
+    },
+    {
+      "id": "07-outro",
+      "start": 70,
+      "end": 78,
+      "en": "The docs are at opencode dot ai, and the free cheat sheet is linked below.",
+      "ar": "التوثيق على opencode.ai، وورقة الغش المجانية في الوصف."
+    }
+  ]
+}

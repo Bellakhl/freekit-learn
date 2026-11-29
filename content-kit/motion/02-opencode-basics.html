@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FreeKit — OpenCode from zero (motion)</title>
+<style>
+  :root{
+    --bg:#0B1020;
+    --card:#111A33;
+    --line:rgba(255,255,255,.09);
+    --text:#FFFFFF;
+    --muted:#94A3B8;
+    --brand:#4F46E5;
+    --brand2:#818CF8;
+    --green:#10B981;
+    --rose:#F43F5E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#05070f;overflow:hidden}
+  body{
+    font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  body.playing{cursor:none}
+  #stage{position:fixed;inset:0;overflow:hidden}
+  #frame{
+    position:absolute;
+    left:50%;top:50%;
+    width:1920px;height:1080px;
+    background:var(--bg);
+    overflow:hidden;
+    transform-origin:center center;
+    transform:translate(-50%,-50%);
+  }
+  body.instant *, body.instant *::after{transition:none !important}
+
+  /* ---------- scenes ---------- */
+  .scene{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    opacity:0;
+    transition:opacity .28s ease;
+    padding:120px;
+  }
+  .scene.on{opacity:1}
+
+  /* ---------- timed elements ---------- */
+  [data-at]{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .34s ease, transform .34s cubic-bezier(.2,.7,.2,1);
+  }
+  [data-at].in{opacity:1;transform:none}
+  [data-at].plain{transform:none}
+  [data-at].dim{opacity:.28 !important}
+
+  /* ---------- type ---------- */
+  h1{font-size:126px;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+  .h2{font-size:58px;font-weight:600;letter-spacing:-.02em;text-align:center}
+  .sub{font-size:34px;color:var(--muted);margin-top:30px;text-align:center}
+  .sub.tight{margin-top:10px}
+  .mono{font-family:"Cascadia Code",Consolas,"Courier New",monospace}
+  .xl{font-size:50px}
+  .big{font-size:60px}
+  .brand{color:var(--brand2)}
+  .green{color:var(--green)}
+  .muted{color:var(--muted)}
+
+  /* ---------- layout ---------- */
+  .row{display:flex;align-items:center;gap:44px}
+  .gap{gap:56px}
+  .stack{display:flex;flex-direction:column;align-items:center;gap:40px}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:34px 46px;
+    display:flex;align-items:center;gap:28px;
+  }
+  .mini{
+    flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:12px;width:360px;height:210px;padding:36px 40px;
+  }
+  .k{font-size:22px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .v{font-size:30px;color:#E2E8F0}
+
+  .code{min-width:420px;justify-content:center}
+  .cmd{flex-direction:column;align-items:center;gap:22px;width:540px;height:220px;justify-content:center}
+  .res{font-size:28px;color:var(--muted)}
+
+  .keycard{flex-direction:column;gap:16px;width:230px;height:200px;justify-content:center}
+  .keycap{
+    font-family:"Cascadia Code",Consolas,monospace;
+    font-size:58px;line-height:1;padding:14px 32px;border-radius:12px;
+    background:#151d33;border:1px solid var(--line);
+    border-bottom:3px solid rgba(255,255,255,.16);color:#E2E8F0;
+  }
+  .keys{display:flex;align-items:center;gap:12px;font-size:26px;color:var(--muted)}
+  .keys kbd{
+    font-size:26px;padding:6px 15px;border-radius:8px;background:#151d33;
+    border:1px solid var(--line);border-bottom:3px solid rgba(255,255,255,.16);
+    font-family:"Cascadia Code",Consolas,monospace;color:#E2E8F0;
+  }
+
+  /* ---------- terminal ---------- */
+  .term{width:740px;padding:0;display:block;overflow:hidden}
+  .term-bar{
+    height:46px;display:flex;align-items:center;gap:9px;padding:0 20px;
+    background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);
+  }
+  .term-bar i{display:block;width:12px;height:12px;border-radius:50%;background:#334155}
+  .term-body{padding:38px 42px;font-size:36px;display:flex;align-items:center}
+  .prompt{color:var(--brand2);margin-inline-end:16px}
+  .caret{
+    display:inline-block;width:15px;height:36px;background:var(--brand2);
+    vertical-align:-6px;margin-inline-start:10px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- chat ---------- */
+  .chat{width:1020px;display:flex;flex-direction:column;gap:20px}
+  .bubble{
+    max-width:84%;padding:24px 32px;border-radius:18px;
+    font-size:33px;line-height:1.45;
+  }
+  .bubble.you{
+    align-self:flex-end;background:linear-gradient(135deg,var(--brand),#5b52f0);
+    border-end-end-radius:6px;
+  }
+  .bubble.agent{
+    align-self:flex-start;width:640px;background:var(--card);
+    border:1px solid var(--line);border-end-start-radius:6px;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .line{height:15px;border-radius:8px;background:rgba(255,255,255,.16)}
+  .w1{width:94%}
+  .w2{width:76%}
+  .w3{width:52%}
+
+  /* ---------- arrows ---------- */
+  .arrow{width:96px;height:2px;position:relative;border-radius:2px;
+    background:linear-gradient(90deg,var(--brand) 0%,var(--brand2) 100%)}
+  .arrow::after{
+    content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);
+    border-left:13px solid var(--brand2);
+    border-top:7px solid transparent;border-bottom:7px solid transparent;
+  }
+
+  /* ---------- overlay ---------- */
+  #overlay{
+    position:fixed;inset:0;display:grid;place-items:center;
+    background:#05070f;transition:opacity .3s ease;z-index:10;
+  }
+  #overlay.hidden{opacity:0;pointer-events:none}
+  .ov{text-align:center;max-width:760px}
+  .ov .dot{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 28px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+  }
+  .ov h2{font-size:40px;font-weight:600;letter-spacing:-.02em}
+  .ov p{margin-top:16px;color:var(--muted);font-size:20px;line-height:1.9}
+  kbd{
+    background:#151d33;border:1px solid var(--line);border-radius:6px;
+    padding:2px 8px;font-family:inherit;font-size:18px;color:#E2E8F0;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="frame">
+
+    <!-- 1. hook -->
+    <section class="scene" data-start="0" data-end="6">
+      <h1 data-at="0.30">OpenCode</h1>
+      <h1 class="brand" data-at="0.75">from zero</h1>
+      <p class="sub" data-at="1.55">one folder &middot; one command</p>
+    </section>
+
+    <!-- 2. start it -->
+    <section class="scene" data-start="6" data-end="18">
+      <div class="row">
+        <div class="card mini" data-at="6.35">
+          <span class="k">Folder</span>
+          <span class="v mono" dir="ltr">C:\projects\demo</span>
+        </div>
+        <span class="arrow plain" data-at="6.95"></span>
+        <div class="card term" data-at="7.45">
+          <div class="term-bar"><i></i><i></i><i></i></div>
+          <div class="term-body mono" dir="ltr"><span class="prompt">&gt;</span> opencode<span class="caret"></span></div>
+        </div>
+      </div>
+      <p class="sub" data-at="9.30">opens a full-screen interface, right there</p>
+      <p class="sub tight" data-at="11.80">no project setup needed</p>
+    </section>
+
+    <!-- 3. connect a model -->
+    <section class="scene" data-start="18" data-end="32">
+      <div class="row gap">
+        <div class="card keycard" data-at="18.45">
+          <span class="keycap">/</span>
+          <span class="k">commands</span>
+        </div>
+        <span class="arrow plain" data-at="19.30"></span>
+        <div class="card code" data-at="19.75">
+          <span class="mono xl">/connect</span>
+        </div>
+        <span class="arrow plain" data-at="20.55"></span>
+        <div class="card mini" data-at="21.00">
+          <span class="k">Provider</span>
+          <span class="v">your account</span>
+        </div>
+      </div>
+      <p class="sub" data-at="22.40">nothing works until one model is connected</p>
+    </section>
+
+    <!-- 4. ask something small -->
+    <section class="scene" data-start="32" data-end="44">
+      <div class="chat">
+        <div class="bubble you" data-at="32.45">what does this folder contain?</div>
+        <div class="bubble agent" data-at="35.00">
+          <span class="line w1"></span>
+          <span class="line w2"></span>
+          <span class="line w3"></span>
+        </div>
+      </div>
+      <p class="sub" data-at="37.60">small first prompts show you what the agent can see</p>
+    </section>
+
+    <!-- 5. @ and ! -->
+    <section class="scene" data-start="44" data-end="58">
+      <div class="row gap">
+        <div class="card mini" data-at="44.45">
+          <span class="k">Attach a file</span>
+          <span class="v mono" dir="ltr">@src/index.js</span>
+        </div>
+        <div class="card mini" data-at="45.60">
+          <span class="k">Run a command</span>
+          <span class="v mono" dir="ltr">!git status</span>
+        </div>
+      </div>
+      <p class="sub" data-at="47.40">the output stays in the conversation</p>
+    </section>
+
+    <!-- 6. undo / redo -->
+    <section class="scene" data-start="58" data-end="70">
+      <div class="row gap">
+        <div class="card cmd" data-at="58.45">
+          <span class="keys"><kbd>Ctrl</kbd><span>+</span><kbd>X</kbd><span>then</span><kbd>U</kbd></span>
+          <span class="res">undo the last message</span>
+        </div>
+        <div class="card cmd" data-at="60.40">
+          <span class="keys"><kbd>Ctrl</kbd><span>+</span><kbd>X</kbd><span>then</span><kbd>R</kbd></span>
+          <span class="res">bring it back</span>
+        </div>
+      </div>
+      <p class="sub" data-at="63.20">your safety net while learning</p>
+    </section>
+
+    <!-- 7. outro -->
+    <section class="scene" data-start="70" data-end="999">
+      <p class="h2" data-at="70.45">Docs: <span class="mono brand">opencode.ai/docs</span></p>
+      <p class="sub" data-at="71.60">written steps + free cheat sheet below</p>
+      <p class="mono brand big" data-at="72.80" style="margin-top:18px">freekit-learn.netlify.app</p>
+    </section>
+
+  </div>
+</div>
+
+<div id="overlay">
+  <div class="ov">
+    <div class="dot"></div>
+    <h2>OpenCode from zero</h2>
+    <p>
+      <kbd>Space</kbd> play &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>F</kbd> fullscreen &nbsp; <kbd>Esc</kbd> reset<br>
+      78 seconds &middot; record this window at 1920&times;1080
+    </p>
+  </div>
+</div>
+
+<script>
+  const frame   = document.getElementById('frame');
+  const overlay = document.getElementById('overlay');
+  const scenes  = [...document.querySelectorAll('.scene')];
+  const timed   = [...document.querySelectorAll('[data-at]')];
+  const dims    = [...document.querySelectorAll('[data-dim-at]')];
+  const fixes   = [...document.querySelectorAll('[data-fix-at]')];
+  const END = 78;
+
+  let elapsed = 0;
+  let playing = false;
+  let last    = 0;
+  let started = false;
+
+  function fit(){
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    frame.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+
+  function render(){
+    for (const sc of scenes){
+      const a = +sc.dataset.start, b = +sc.dataset.end;
+      sc.classList.toggle('on', elapsed >= a && elapsed < b);
+    }
+    for (const el of timed) el.classList.toggle('in', elapsed >= +el.dataset.at);
+    for (const el of dims)  el.classList.toggle('dim', elapsed >= +el.dataset.dimAt);
+    for (const el of fixes) el.classList.toggle('fixed', elapsed >= +el.dataset.fixAt);
+  }
+
+  function loop(now){
+    if (playing){
+      elapsed += (now - last) / 1000;
+      last = now;
+      if (elapsed >= END){ elapsed = END; playing = false; document.body.classList.remove('playing'); }
+      render();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function play(){
+    if (elapsed >= END) elapsed = 0;
+    started = true;
+    overlay.classList.add('hidden');
+    document.body.classList.add('playing');
+    playing = true;
+    last = performance.now();
+    render();
+  }
+
+  function toggle(){
+    if (playing){ playing = false; document.body.classList.remove('playing'); }
+    else play();
+  }
+
+  function reset(){
+    playing = false;
+    elapsed = 0;
+    started = false;
+    document.body.classList.remove('playing');
+    overlay.classList.remove('hidden');
+    render();
+  }
+
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space'){ e.preventDefault(); toggle(); }
+    else if (e.key === 'r' || e.key === 'R'){ elapsed = 0; play(); }
+    else if (e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (e.key === 'Escape'){ if (!document.fullscreenElement) reset(); }
+  });
+
+  const jump = location.hash.match(/t=([\d.]+)/);
+  if (jump){
+    elapsed = +jump[1];
+    started = true;
+    document.body.classList.add('instant');
+    overlay.classList.add('hidden');
+    document.body.classList.add('playing');
+    render();
+  }
+
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>

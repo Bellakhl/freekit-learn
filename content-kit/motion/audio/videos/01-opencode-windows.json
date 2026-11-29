@@ -1,0 +1,55 @@
+{
+  "total": 78,
+  "voices": { "en": "en-US-GuyNeural", "ar": "ar-EG-SalmaNeural" },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "start": 0,
+      "end": 6,
+      "en": "Four commands, and OpenCode runs on your Windows machine.",
+      "ar": "أربعة أوامر فقط، ويعمل OpenCode على ويندوز."
+    },
+    {
+      "id": "02-what",
+      "start": 6,
+      "end": 18.2,
+      "en": "It's a coding agent that lives in your terminal. It reads the folder you start it in, sends what it needs to a model, and edits the files when you ask.",
+      "ar": "إنه وكيل برمجة داخل الطرفية. يقرأ المجلد الذي تبدأ منه، ويسأل نموذجًا، ويعدّل الملفات عندما تطلب منه."
+    },
+    {
+      "id": "03-checks",
+      "start": 18.2,
+      "end": 30.2,
+      "en": "Two checks first. Node, version twenty or newer. And npm, which ships with it. If either one is missing, nothing else works.",
+      "ar": "فحصان قبل أي شيء: Node إصدار عشرين أو أحدث، وnpm الذي يأتي معه. إن غاب أحدهما فلن يعمل الباقي."
+    },
+    {
+      "id": "04-command",
+      "start": 30.2,
+      "end": 44.2,
+      "en": "One command installs it globally. Then close the terminal, open a new one, and check the version. You want a two, not a one. That number is the whole test.",
+      "ar": "أمر واحد يثبّته على جهازك. ثم أغلق الطرفية، وافتح أخرى جديدة، وتحقّق من الإصدار. تريد اثنين، لا واحدًا."
+    },
+    {
+      "id": "05-error-one",
+      "start": 44.2,
+      "end": 58.2,
+      "en": "Error one. PowerShell blocks the script that runs npm. Don't touch your system policy. Type npm dot cmd instead, and the install finishes.",
+      "ar": "الخطأ الأول: PowerShell يمنع السكربت الذي يشغّل npm. لا تغيّر سياسة النظام. اكتب npm.cmd بدلًا منه، ويكتمل التثبيت."
+    },
+    {
+      "id": "06-error-two",
+      "start": 58.2,
+      "end": 72.2,
+      "en": "Error two. The folder where npm puts its programs isn't on your PATH. Add it, then reopen the terminal. A window that's already open never sees the change.",
+      "ar": "الخطأ الثاني: المجلد الذي يضع فيه npm برامجه ليس على PATH. أضفه، ثم أعد فتح الطرفية. النافذة المفتوحة لا ترى التغيير."
+    },
+    {
+      "id": "07-outro",
+      "start": 72.2,
+      "end": 78,
+      "en": "Full written steps and a free setup sheet are linked below.",
+      "ar": "الخطوات المكتوبة وورقة الإعداد المجانية في الوصف."
+    }
+  ]
+}

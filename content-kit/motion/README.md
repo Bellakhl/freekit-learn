@@ -1,88 +1,95 @@
-# OpenCode on Windows — the 78-second motion video
+# Motion videos for the lessons
 
-Everything here produces the video from plain text. No screen recorder, no editor,
-no manual syncing.
+Everything here produces the videos from plain text. No screen recorder, no
+editor, no manual syncing.
 
 ```
 motion/
-  01-opencode-windows.html      the English animation (open it to preview)
-  01-opencode-windows-ar.html   the Arabic animation, mirrored right-to-left
-  audio/                        the voiceover: script + generated MP3s
-  render/                       the renderer (Playwright, headless Chrome)
+  01-opencode-windows.html      01 English animation
+  01-opencode-windows-ar.html   01 Arabic animation (right-to-left)
+  02-opencode-basics.html       02 English animation
+  02-opencode-basics-ar.html    02 Arabic animation (right-to-left)
+  audio/
+    videos/<id>.json            one narration line per scene, EN + AR
+    voiceover.py                speaks the lines, fits them, builds the track
+    make_samples.py             voice auditions
+  render/
+    render.mjs                  HTML -> MP4, frame-accurate
+    check.mjs                   screenshots of chosen moments
   out/                          finished videos land here
 ```
 
 ---
 
-## Watch them
+## The videos
 
-- `out/opencode-windows-en.mp4` — English text, English narration
-- `out/opencode-windows-ar.mp4` — Arabic text, Arabic narration
+| # | Lesson | Files | Length |
+| --- | --- | --- | --- |
+| 01 | `opencode-windows-install` | `out/opencode-windows-en.mp4`, `-ar.mp4` | 79 s |
+| 02 | `opencode-basics` | `out/opencode-basics-en.mp4`, `-ar.mp4` | 79 s |
 
-Both are 1920x1080, 30 fps, 79 s, H.264 with stereo audio, ~2.5 MB, and ready to
-upload as-is.
-
-(You can also open either `.html` file in a browser and press `Space` — that is the
-live preview with no sound.)
+All four are 1920x1080, 30 fps, H.264 with stereo audio, ~2.2 MB, and ready to
+upload as-is. Open any `.html` file in a browser and press `Space` for a silent
+preview.
 
 ---
 
-## How the voice was made
+## Voiceover
 
-The narration is generated, not recorded. `audio/make_voiceover.py` holds the
-script as a list — one entry per scene, each with its own time window taken from
-the animation.
+The narration is generated, not recorded. Each video has a spec in
+`audio/videos/<id>.json`: one entry per scene, with the scene's time window and
+the line in both languages.
 
-It does three things:
+`audio/voiceover.py` does three things:
 
 1. speaks each line with a neural voice (`en-US-GuyNeural`, `ar-EG-SalmaNeural`)
-2. **checks the line fits its scene** — if it runs long, it raises the speaking
-   rate until it does, and tells you the rate it used
-3. lays the clips onto a silent 78-second timeline and normalises the loudness
-
-Current result — every line fits, nothing overlaps:
-
-| Scene | Slot | English | Arabic |
-| --- | --- | --- | --- |
-| Hook | 5.5 s | 4.15 s | 5.50 s |
-| What it is | 11.7 s | 9.36 s | 11.35 s |
-| Two checks | 11.5 s | 11.11 s | 10.92 s |
-| The command | 13.5 s | 12.14 s | 12.82 s |
-| Error one | 13.5 s | 12.12 s | 13.06 s |
-| Error two | 13.5 s | 12.43 s | 13.46 s |
-| Outro | 5.3 s | 3.89 s | 4.97 s |
-
-### Change a line
-
-Open `audio/make_voiceover.py`, find the scene's `"en":` text, rewrite it, save.
-Then, in the terminal:
+2. **checks the line fits its window** — if it runs long, it raises the speaking
+   rate until it does, and prints the rate it used
+3. lays the clips onto a silent timeline and normalises the loudness
 
 ```
 cd content-kit/motion/audio
-python make_voiceover.py
-cd ../render
-node render.mjs ../01-opencode-windows.html --audio ../audio/voiceover-en.mp3 --out ../out/opencode-windows-en.mp4
+python voiceover.py 02-opencode-basics
 ```
 
-Both files are rebuilt in about two minutes.
+Output: `voiceover-<id>-en.mp3`, `voiceover-<id>-ar.mp3`, plus one file per scene
+under `segments/<id>/<lang>/` (handy if you ever want to edit in CapCut).
+
+If a line keeps needing more than about 10% speed-up, it is too long — shorten
+the sentence in the JSON rather than letting it sound rushed.
+
+### Change a line
+
+Edit the `en` or `ar` string in `videos/<id>.json`, then re-run the voiceover and
+the render (two commands, about two minutes).
 
 ### Change the voice
 
-In `make_voiceover.py`, edit `VOICES`. Run `python -m edge_tts --list-voices` to
-see every available voice. `sample-*.mp3` in the same folder lets you compare
-before committing.
+Edit `voices` in the JSON. `python -m edge_tts --list-voices` lists everything
+available; `make_samples.py` generates auditions.
 
 ---
 
-## How the video is made
+## Rendering
 
-`render/render.mjs` opens the animation in a headless Chrome, starts it, and
-records through DevTools — every frame arrives with a timestamp, so picture and
-voice line up exactly, with none of the drift a screen recorder gives you.
+`render/render.mjs` opens the animation in headless Chrome, starts it, and records
+through DevTools. Every frame arrives with a timestamp, so picture and voice line
+up exactly — no drift, unlike a screen recorder.
 
-It then re-times the frames to a constant 30 fps, encodes H.264, and attaches the
-voice track. The frame stream is fast (60 fps) wherever something moves and stops
-during still moments, which is why the raw capture is only ~800 frames.
+```
+cd content-kit/motion/render
+node render.mjs ../02-opencode-basics.html --audio ../audio/voiceover-02-opencode-basics-en.mp3 --out ../out/opencode-basics-en.mp4
+```
+
+It re-times the frames to a constant 30 fps, encodes H.264, and attaches the
+voice track. The capture runs at 60 fps wherever something moves and stops during
+still moments, which is why the raw frame count is only ~700.
+
+Poster image for the site player:
+
+```
+ffmpeg -ss 3.2 -i ../out/opencode-basics-en.mp4 -frames:v 1 -vf scale=1280:720 ../../public/videos/opencode-basics-en.jpg
+```
 
 First-time setup, already done on this machine:
 
@@ -92,44 +99,36 @@ npm install
 npx playwright install chromium
 ```
 
+### Checking before a full render
+
+```
+node check.mjs ../02-opencode-basics-ar.html 3 10 25 38 50 64 74
+```
+
+Screenshots land in `check/<file-name>/t<seconds>.jpg`.
+
 ---
 
 ## Arabic
 
-`01-opencode-windows-ar.html` is the Arabic cut. Every card is translated, the
-whole layout is mirrored right-to-left, and the connecting arrows point left.
-Timings are identical, so it uses the same slots and the same render command:
+The `-ar.html` files are real rebuilds, not dubs: every card is translated, the
+layout is mirrored right-to-left, and the connecting arrows point left. Timings
+are identical, so the Arabic voice track drops straight in.
 
-```
-cd content-kit/motion/render
-node render.mjs ../01-opencode-windows-ar.html --audio ../audio/voiceover-ar.mp3 --out ../out/opencode-windows-ar.mp4
-```
+Three deliberate exceptions:
 
-Three deliberate exceptions to the translation:
-
-- **Commands and paths** (`npm install -g @opencode/cli`, `C:\code`) stay
-  left-to-right — marked `dir="ltr"` so the punctuation doesn't jump.
-- **The PowerShell error** stays in verbatim English, because that is exactly
-  what the viewer's own screen will show them.
+- **Commands, paths and key sequences** (`npm install -g @opencode/cli`,
+  `C:\code`, `Ctrl` + `X`) stay left-to-right, marked `dir="ltr"`.
+- **The PowerShell error** stays in verbatim English — that is exactly what the
+  viewer's own screen will show.
 - **`PATH`** stays as `PATH` — it is the name of the Windows setting.
-
-### Checking before a full render
-
-Screenshots without waiting 80 seconds:
-
-```
-node check.mjs ../01-opencode-windows-ar.html 12 25 40 53 68 76
-```
-
-Output lands in `check/<file-name>/t<seconds>.jpg`.
 
 ---
 
 ## The old manual route (still works)
 
-Open the HTML, press `F` for fullscreen, `Win`+`Alt`+`R` to record with Xbox Game
-Bar, `Space` to play. Slower and drifts out of sync, but fine for a quick capture
-or a screenshot.
+Open an HTML file, press `F` for fullscreen, `Win`+`Alt`+`R` to record with Xbox
+Game Bar, `Space` to play. Slower and drifts out of sync, but fine for a quick
+capture or a screenshot.
 
-`#t=48` at the end of the address freezes on the error-one scene — handy for
-stills.
+`#t=48` at the end of the address freezes on that second — handy for stills.
