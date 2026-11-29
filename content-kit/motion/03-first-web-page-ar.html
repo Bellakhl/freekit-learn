@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>FreeKit — صفحتك الأولى (موشن)</title>
+<style>
+  :root{
+    --bg:#0B1020;
+    --card:#111A33;
+    --line:rgba(255,255,255,.09);
+    --text:#FFFFFF;
+    --muted:#94A3B8;
+    --brand:#4F46E5;
+    --brand2:#818CF8;
+    --green:#10B981;
+    --rose:#F43F5E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#05070f;overflow:hidden}
+  body{
+    font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  body.playing{cursor:none}
+  #stage{position:fixed;inset:0;overflow:hidden}
+  #frame{
+    position:absolute;
+    left:50%;top:50%;
+    width:1920px;height:1080px;
+    background:var(--bg);
+    overflow:hidden;
+    transform-origin:center center;
+    transform:translate(-50%,-50%);
+  }
+  body.instant *, body.instant *::after{transition:none !important}
+
+  /* ---------- scenes ---------- */
+  .scene{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    opacity:0;
+    transition:opacity .28s ease;
+    padding:120px;
+  }
+  .scene.on{opacity:1}
+
+  /* ---------- timed elements ---------- */
+  [data-at]{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .34s ease, transform .34s cubic-bezier(.2,.7,.2,1);
+  }
+  [data-at].in{opacity:1;transform:none}
+  [data-at].plain{transform:none}
+
+  /* ---------- type ---------- */
+  h1{font-size:126px;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+  .h2{font-size:58px;font-weight:600;letter-spacing:-.02em;text-align:center}
+  .sub{font-size:34px;color:var(--muted);margin-top:34px;text-align:center}
+  .sub.tight{margin-top:12px}
+  .mono{font-family:"Cascadia Code",Consolas,"Courier New",monospace}
+  .xl{font-size:50px}
+  .big{font-size:60px}
+  .brand{color:var(--brand2)}
+  .green{color:var(--green)}
+  .muted{color:var(--muted)}
+
+  /* ---------- layout ---------- */
+  .row{display:flex;align-items:center;gap:44px}
+  .gap{gap:56px}
+  .bottoms{align-items:flex-end}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:34px 46px;
+    display:flex;align-items:center;gap:28px;
+  }
+  .mini{
+    flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:12px;width:360px;height:210px;padding:36px 40px;
+  }
+  .k{font-size:22px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .v{font-size:30px;color:#E2E8F0}
+
+  /* ---------- arrows ---------- */
+  .arrow{width:96px;height:2px;position:relative;border-radius:2px;
+    background:linear-gradient(90deg,var(--brand) 0%,var(--brand2) 100%)}
+  .arrow::after{
+    content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);
+    border-left:13px solid var(--brand2);
+    border-top:7px solid transparent;border-bottom:7px solid transparent;
+  }
+
+  /* ---------- code block ---------- */
+  .codeblock{width:1160px;padding:0;display:block;overflow:hidden}
+  .cb-bar{
+    height:46px;display:flex;align-items:center;gap:9px;padding:0 20px;
+    background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);
+  }
+  .cb-bar i{display:block;width:12px;height:12px;border-radius:50%;background:#334155}
+  .cb-bar span{margin-inline-start:14px;font-size:19px;color:#64748B;
+    font-family:"Cascadia Code",Consolas,monospace}
+  .cb-body{padding:38px 48px 42px;display:flex;flex-direction:column;gap:20px}
+  .cb-row{
+    display:grid;grid-template-columns:38px 460px 420px;justify-content:center;
+    align-items:center;font-size:31px;
+  }
+  .cb-num{font-family:"Cascadia Code",Consolas,monospace;font-size:21px;color:#3E4C63}
+  .cb-tag{font-family:"Cascadia Code",Consolas,monospace;color:#E2E8F0;white-space:nowrap;direction:ltr;text-align:right}
+  .cb-tag b{color:var(--brand2);font-weight:400}
+  .cb-note{color:var(--muted);font-size:27px}
+
+  /* ---------- unstyled page mock ---------- */
+  .page{
+    width:920px;background:#FFFFFF;color:#111111;border-radius:14px;
+    padding:54px 62px;font-family:"Segoe UI",Inter,system-ui,sans-serif;
+  }
+  .page .ph{font-size:46px;font-weight:700;line-height:1.35;margin-bottom:22px}
+  .page .pp{font-size:29px;line-height:1.65;color:#1F2937;margin-bottom:18px}
+  .page ul{margin:0 0 20px 0;padding-inline-start:46px;font-size:29px;line-height:1.8;color:#1F2937}
+  .page a{color:#0000EE;text-decoration:underline;font-size:29px}
+
+  /* ---------- css card + styled mock ---------- */
+  .cssfile{width:560px;padding:0;display:block;overflow:hidden}
+  .css-body{padding:34px 38px;display:flex;flex-direction:column;gap:18px;
+    font-family:"Cascadia Code",Consolas,monospace;font-size:27px;line-height:1.5}
+  .sel{color:#7DD3FC}
+  .prop{color:#CBD5E1}
+  .val{color:#FBBF24}
+
+  .styled{
+    width:660px;background:#FFFFFF;border-radius:14px;padding:44px 48px;
+    font-family:"Segoe UI",Inter,system-ui,sans-serif;
+  }
+  .styled .sh{font-size:40px;font-weight:700;color:#0F172A;line-height:1.35;margin-bottom:18px}
+  .styled .sp{font-size:26px;line-height:1.65;color:#475569;margin-bottom:14px}
+  .styled .sl{font-size:26px;color:#4F46E5;text-decoration:none;font-weight:600}
+
+  /* ---------- layout demo ---------- */
+  .screen{
+    width:720px;height:340px;border-radius:16px;border:1px solid var(--line);
+    background:var(--card);padding:30px 34px;display:flex;flex-direction:column;gap:20px;
+  }
+  .navrow{display:flex;align-items:center;gap:18px}
+  .logo{width:64px;height:38px;border-radius:8px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2))}
+  .navitem{height:34px;border-radius:8px;background:rgba(255,255,255,.14)}
+  .navitem.n1{width:110px}.navitem.n2{width:88px}.navitem.n3{width:126px}
+  .navrow .spacer{flex:1}
+  .bodyline{height:16px;border-radius:8px;background:rgba(255,255,255,.10)}
+  .bodyline.b1{width:88%}.bodyline.b2{width:70%}.bodyline.b3{width:46%}
+  .bodyline.b4{width:80%}.bodyline.b5{width:56%}
+  .screen-label{font-size:24px;color:var(--muted);margin-top:18px;text-align:center}
+
+  .phone{
+    width:250px;height:430px;border-radius:30px;border:1px solid var(--line);
+    background:var(--card);padding:26px 22px;display:flex;flex-direction:column;gap:14px;
+  }
+  .phone .logo{width:52px;height:30px;margin-bottom:6px}
+  .phone .navitem{width:100%!important}
+  .phone .bodyline{margin-top:8px}
+
+  /* ---------- folder / url ---------- */
+  .folder{width:430px;padding:0;display:block;overflow:hidden}
+  .folder-bar{
+    height:46px;display:flex;align-items:center;padding:0 20px;gap:10px;
+    background:rgba(255,255,255,.04);border-bottom:1px solid var(--line);
+    font-size:22px;color:#94A3B8;font-family:"Cascadia Code",Consolas,monospace;
+  }
+  .folder-body{padding:30px 36px;display:flex;flex-direction:column;gap:16px}
+  .file{display:flex;align-items:center;gap:16px;font-size:28px;color:#E2E8F0;
+    font-family:"Cascadia Code",Consolas,monospace;direction:ltr}
+  .file::before{
+    content:"";width:14px;height:18px;border-radius:3px;
+    background:rgba(129,140,248,.55);display:block;flex:none;
+  }
+  .urlcard{
+    padding:44px 54px;display:flex;flex-direction:column;gap:14px;align-items:center;
+  }
+  .urlcard .k{font-size:20px;letter-spacing:0;text-transform:none}
+  .urlcard .mono{font-size:38px;color:var(--brand2)}
+
+  /* ---------- overlay ---------- */
+  #overlay{
+    position:fixed;inset:0;display:grid;place-items:center;
+    background:#05070f;transition:opacity .3s ease;z-index:10;
+  }
+  #overlay.hidden{opacity:0;pointer-events:none}
+  .ov{text-align:center;max-width:780px}
+  .ov .dot{
+    width:64px;height:64px;border-radius:18px;margin:0 auto 28px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+  }
+  .ov h2{font-size:40px;font-weight:600}
+  .ov p{margin-top:16px;color:var(--muted);font-size:20px;line-height:1.9}
+  kbd{
+    background:#151d33;border:1px solid var(--line);border-radius:6px;
+    padding:2px 8px;font-family:inherit;font-size:18px;color:#E2E8F0;
+  }
+
+  /* ---------- Arabic typesetting ---------- */
+  html[dir="rtl"] h1,
+  html[dir="rtl"] .h2{letter-spacing:0;line-height:1.32}
+  html[dir="rtl"] .k{letter-spacing:0;text-transform:none;font-size:24px}
+  html[dir="rtl"] .sub{line-height:1.6}
+  html[dir="rtl"] .arrow,
+  html[dir="rtl"] [data-at].arrow{transform:scaleX(-1)}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="frame">
+
+    <!-- 1. hook -->
+    <section class="scene" data-start="0" data-end="6">
+      <h1 data-at="0.30">صفحتك</h1>
+      <h1 class="brand" data-at="0.75">الأولى</h1>
+      <p class="sub" data-at="1.55">ملف واحد &middot; متصفّح واحد</p>
+    </section>
+
+    <!-- 2. skeleton -->
+    <section class="scene" data-start="6" data-end="18.5">
+      <div class="card codeblock" data-at="6.35">
+        <div class="cb-bar"><i></i><i></i><i></i><span>index.html</span></div>
+        <div class="cb-body">
+          <div class="cb-row" data-at="6.95">
+            <span class="cb-num">1</span>
+            <span class="cb-tag">&lt;!doctype html&gt;</span>
+            <span class="cb-note">نوع هذا الملف</span>
+          </div>
+          <div class="cb-row" data-at="7.85">
+            <span class="cb-num">2</span>
+            <span class="cb-tag">&lt;<b>html</b>&gt;</span>
+            <span class="cb-note">الصفحة تبدأ هنا</span>
+          </div>
+          <div class="cb-row" data-at="8.75">
+            <span class="cb-num">3</span>
+            <span class="cb-tag">&lt;<b>head</b>&gt;</span>
+            <span class="cb-note">إعداد لا يراه أحد</span>
+          </div>
+          <div class="cb-row" data-at="9.65">
+            <span class="cb-num">4</span>
+            <span class="cb-tag">&lt;<b>body</b>&gt;</span>
+            <span class="cb-note">كل ما يراه الزائر</span>
+          </div>
+        </div>
+      </div>
+      <p class="sub" data-at="12.60">كل صفحة على الإنترنت تبدأ بهذه الأسطر الأربعة</p>
+    </section>
+
+    <!-- 3. content first -->
+    <section class="scene" data-start="18.5" data-end="31.5">
+      <div class="page" data-at="18.85">
+        <div class="ph" data-at="19.30">صفحتي الأولى</div>
+        <div class="pp" data-at="20.40">هذه فقرة. نص عادي في صندوق عادي، وهذا مناسب تمامًا الآن.</div>
+        <ul data-at="22.60">
+          <li>عنصر في القائمة</li>
+          <li>عنصر آخر</li>
+        </ul>
+        <a data-at="24.80" href="#">رابط إلى مكان ما</a>
+      </div>
+      <p class="sub" data-at="26.40">بلا تنسيق &mdash; الكلمات أولًا</p>
+    </section>
+
+    <!-- 4. one stylesheet -->
+    <section class="scene" data-start="31.5" data-end="45">
+      <div class="row gap">
+        <div class="card cssfile" data-at="31.85">
+          <div class="cb-bar"><i></i><i></i><i></i><span>style.css</span></div>
+          <div class="css-body" dir="ltr">
+            <span data-at="32.40"><span class="sel">h1</span> { <span class="prop">font-size</span>: <span class="val">44px</span>; }</span>
+            <span data-at="33.20"><span class="sel">body</span> { <span class="prop">max-width</span>: <span class="val">680px</span>; }</span>
+            <span data-at="34.00"><span class="sel">p</span> { <span class="prop">color</span>: <span class="val">#475569</span>; }</span>
+            <span data-at="34.80"><span class="sel">a</span> { <span class="prop">color</span>: <span class="val">#4F46E5</span>; }</span>
+          </div>
+        </div>
+        <span class="arrow plain" data-at="35.30"></span>
+        <div class="styled" data-at="35.70">
+          <div class="sh">صفحتي الأولى</div>
+          <div class="sp">هذه فقرة. الكلمات نفسها والترتيب نفسه، لكن الأحجام والألوان صارت مختارة.</div>
+          <div class="sl">رابط إلى مكان ما</div>
+        </div>
+      </div>
+      <p class="sub" data-at="39.20">المحتوى نفسه، لكن بمظهر مقصود</p>
+    </section>
+
+    <!-- 5. two rules for every screen -->
+    <section class="scene" data-start="45" data-end="58">
+      <div class="row gap bottoms">
+        <div>
+          <div class="screen" data-at="45.35">
+            <div class="navrow">
+              <span class="logo"></span>
+              <span class="navitem n1"></span>
+              <span class="navitem n2"></span>
+              <span class="navitem n3"></span>
+              <span class="spacer"></span>
+            </div>
+            <span class="bodyline b1"></span>
+            <span class="bodyline b2"></span>
+            <span class="bodyline b3"></span>
+            <span class="bodyline b4"></span>
+            <span class="bodyline b5"></span>
+          </div>
+          <p class="screen-label mono" data-at="46.30" dir="ltr">display: flex</p>
+        </div>
+        <div>
+          <div class="phone" data-at="48.20">
+            <span class="logo"></span>
+            <span class="navitem"></span>
+            <span class="navitem"></span>
+            <span class="navitem"></span>
+            <span class="bodyline b1"></span>
+            <span class="bodyline b2"></span>
+          </div>
+          <p class="screen-label mono" data-at="49.20" dir="ltr">@media (max-width: 640px)</p>
+        </div>
+      </div>
+      <p class="sub" data-at="51.00">صف واحد ونقطة تحوّل واحدة &mdash; الشاشتان مغطّاتان</p>
+    </section>
+
+    <!-- 6. publish -->
+    <section class="scene" data-start="58" data-end="70">
+      <div class="row gap">
+        <div class="card folder" data-at="58.35">
+          <div class="folder-bar" dir="ltr">my-site</div>
+          <div class="folder-body">
+            <span class="file" data-at="58.90">index.html</span>
+            <span class="file" data-at="59.40">style.css</span>
+          </div>
+        </div>
+        <span class="arrow plain" data-at="60.20"></span>
+        <div class="card urlcard" data-at="60.60">
+          <span class="k">الرابط</span>
+          <span class="mono" dir="ltr">my-site.netlify.app</span>
+        </div>
+      </div>
+      <p class="sub" data-at="62.60">عنوان حقيقي، في ثوانٍ، مجانًا</p>
+    </section>
+
+    <!-- 7. outro -->
+    <section class="scene" data-start="70" data-end="999">
+      <p class="h2" data-at="70.45">الخطوات المكتوبة وملف بداية</p>
+      <p class="sub" data-at="71.60">في الوصف</p>
+      <p class="mono brand big" data-at="72.80" dir="ltr" style="margin-top:18px">freekit-learn.netlify.app</p>
+    </section>
+
+  </div>
+</div>
+
+<div id="overlay">
+  <div class="ov">
+    <div class="dot"></div>
+    <h2>صفحتك الأولى</h2>
+    <p>
+      <kbd>Space</kbd> تشغيل &nbsp; <kbd>R</kbd> إعادة &nbsp; <kbd>F</kbd> ملء الشاشة &nbsp; <kbd>Esc</kbd> رجوع<br>
+      78 ثانية &middot; سجّل هذه النافذة بدقة 1920&times;1080
+    </p>
+  </div>
+</div>
+
+<script>
+  const frame   = document.getElementById('frame');
+  const overlay = document.getElementById('overlay');
+  const scenes  = [...document.querySelectorAll('.scene')];
+  const timed   = [...document.querySelectorAll('[data-at]')];
+  const END = 78;
+
+  let elapsed = 0;
+  let playing = false;
+  let last    = 0;
+  let started = false;
+
+  function fit(){
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    frame.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+
+  function render(){
+    for (const sc of scenes){
+      const a = +sc.dataset.start, b = +sc.dataset.end;
+      sc.classList.toggle('on', elapsed >= a && elapsed < b);
+    }
+    for (const el of timed) el.classList.toggle('in', elapsed >= +el.dataset.at);
+  }
+
+  function loop(now){
+    if (playing){
+      elapsed += (now - last) / 1000;
+      last = now;
+      if (elapsed >= END){ elapsed = END; playing = false; document.body.classList.remove('playing'); }
+      render();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function play(){
+    if (elapsed >= END) elapsed = 0;
+    started = true;
+    overlay.classList.add('hidden');
+    document.body.classList.add('playing');
+    playing = true;
+    last = performance.now();
+    render();
+  }
+
+  function toggle(){
+    if (playing){ playing = false; document.body.classList.remove('playing'); }
+    else play();
+  }
+
+  function reset(){
+    playing = false;
+    elapsed = 0;
+    started = false;
+    document.body.classList.remove('playing');
+    overlay.classList.remove('hidden');
+    render();
+  }
+
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space'){ e.preventDefault(); toggle(); }
+    else if (e.key === 'r' || e.key === 'R'){ elapsed = 0; play(); }
+    else if (e.key === 'f' || e.key === 'F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (e.key === 'Escape'){ if (!document.fullscreenElement) reset(); }
+  });
+
+  const jump = location.hash.match(/t=([\d.]+)/);
+  if (jump){
+    elapsed = +jump[1];
+    started = true;
+    document.body.classList.add('instant');
+    overlay.classList.add('hidden');
+    document.body.classList.add('playing');
+    render();
+  }
+
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>

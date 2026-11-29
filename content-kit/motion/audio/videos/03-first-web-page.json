@@ -1,0 +1,55 @@
+{
+  "total": 78,
+  "voices": { "en": "en-US-GuyNeural", "ar": "ar-EG-SalmaNeural" },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "start": 0,
+      "end": 6,
+      "en": "One file, one browser, and a finished web page.",
+      "ar": "ملف واحد ومتصفّح واحد وصفحة مكتملة."
+    },
+    {
+      "id": "02-skeleton",
+      "start": 6,
+      "end": 18.5,
+      "en": "Start with the skeleton. Doctype, html, head, body. Four lines that every page on the internet has, including the big ones.",
+      "ar": "ابدأ بالهيكل: doctype وhtml وhead وbody. أربعة أسطر توجد في كل صفحة على الإنترنت، حتى أكبر المواقع."
+    },
+    {
+      "id": "03-content",
+      "start": 18.5,
+      "end": 31.5,
+      "en": "Then write the words, with no styling at all. A heading, a paragraph, one list, one link. Ugly is completely fine at this stage.",
+      "ar": "ثم اكتب الكلمات دون أي تنسيق: عنوان وفقرة وقائمة ورابط. القبح مقبول تمامًا في هذه المرحلة."
+    },
+    {
+      "id": "04-style",
+      "start": 31.5,
+      "end": 45,
+      "en": "Now link a file called style dot css. Set three things: a size for headings, two colours, and a maximum width. That alone stops it looking accidental.",
+      "ar": "اربط ملف ستايل دوت سي إس، واضبط حجم العناوين ولونين وأقصى عرض. هذا وحده يجعلها تبدو مقصودة."
+    },
+    {
+      "id": "05-layout",
+      "start": 45,
+      "end": 58,
+      "en": "One flexbox row puts your header items side by side. One media query stacks them on a phone. Two rules, and it works on both screens.",
+      "ar": "صف واحد بالفليكس بوكس يضع عناصر الترويسة جنبًا إلى جنب، واستعلام وسائط يكدّسها على الهاتف. قاعدتان فقط."
+    },
+    {
+      "id": "06-publish",
+      "start": 58,
+      "end": 70,
+      "en": "Drag the folder onto a free static host, and you get a real URL in seconds. Send it to one person, and you have published a website.",
+      "ar": "اسحب المجلّد إلى استضافة مجانية، وستحصل على رابط في ثوانٍ. أرسله لشخص واحد، وستكون نشرت موقعًا."
+    },
+    {
+      "id": "07-outro",
+      "start": 70,
+      "end": 78,
+      "en": "The written steps and a free starter file are linked below.",
+      "ar": "الخطوات المكتوبة وملف البداية المجاني في الوصف."
+    }
+  ]
+}

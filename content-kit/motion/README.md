@@ -9,6 +9,8 @@ motion/
   01-opencode-windows-ar.html   01 Arabic animation (right-to-left)
   02-opencode-basics.html       02 English animation
   02-opencode-basics-ar.html    02 Arabic animation (right-to-left)
+  03-first-web-page.html        03 English animation
+  03-first-web-page-ar.html     03 Arabic animation (right-to-left)
   audio/
     videos/<id>.json            one narration line per scene, EN + AR
     voiceover.py                speaks the lines, fits them, builds the track
@@ -27,6 +29,7 @@ motion/
 | --- | --- | --- | --- |
 | 01 | `opencode-windows-install` | `out/opencode-windows-en.mp4`, `-ar.mp4` | 79 s |
 | 02 | `opencode-basics` | `out/opencode-basics-en.mp4`, `-ar.mp4` | 79 s |
+| 03 | `first-web-page` | `out/first-web-page-en.mp4`, `-ar.mp4` | 79 s |
 
 All four are 1920x1080, 30 fps, H.264 with stereo audio, ~2.2 MB, and ready to
 upload as-is. Open any `.html` file in a browser and press `Space` for a silent
@@ -119,6 +122,8 @@ Three deliberate exceptions:
 
 - **Commands, paths and key sequences** (`npm install -g @opencode/cli`,
   `C:\code`, `Ctrl` + `X`) stay left-to-right, marked `dir="ltr"`.
+- **HTML tags too.** Without `dir="ltr"`, the bidi algorithm turns
+  `<!doctype html>` into `<doctype html!>`.
 - **The PowerShell error** stays in verbatim English — that is exactly what the
   viewer's own screen will show.
 - **`PATH`** stays as `PATH` — it is the name of the Windows setting.
