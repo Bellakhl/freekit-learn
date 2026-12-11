@@ -12,7 +12,9 @@ export const tutorials: Tutorial[] = [
     category: 'code',
     level: 'beginner',
     minutes: 55,
-    date: '2026-08-21',
+    date: '2026-12-11',
+    youtubeId: 'p0c2VM2IOjc',
+    videoPoster: '/videos/first-web-page-en.jpg',
     featured: true,
     title: {
       en: 'Your first web page: HTML and CSS without the jargon',
@@ -601,7 +603,9 @@ export const tutorials: Tutorial[] = [
     category: 'code',
     level: 'beginner',
     minutes: 30,
-    date: '2026-11-21',
+    date: '2026-12-11',
+    youtubeId: 'lovT5-sNxFw',
+    videoPoster: '/videos/opencode-basics-en.jpg',
     title: {
       en: 'OpenCode from zero: install it, run it, and find the docs',
       ar: 'OpenCode من الصفر: ثبّته، شغّله، واعرف أين تجد التوثيق',
